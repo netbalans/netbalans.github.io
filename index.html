@@ -518,14 +518,19 @@ form .sendrow .btn{width:100%}
 
 <script>
 const P={
- fs:{t:'Fərdi sahibkar',c:[['Sadələşdirilmiş','İşçisiz sahibkarlar üçün',45],['Sadələşdirilmiş, işçili','İşçisi olan sahibkarlar üçün',65],['Gəlir vergisi','Mənfəətdən vergi ödəyənlər',110],['ƏDV ödəyicisi','ƏDV qeydiyyatında olanlar',170]],rec:1},
- mmc:{t:'MMC',c:[['Sadələşdirilmiş vergi','Kiçik şirkətlər üçün',90],['Mənfəət vergisi','ƏDV ödəyicisi olmayan şirkətlər',120],['ƏDV ödəyicisi','Ticarət və xidmət şirkətləri',190]],rec:1}
+ fs:{t:'Fərdi sahibkar',c:[
+  ['Sadələşdirilmiş','İşçisiz sahibkarlar üçün',['Sadələşdirilmiş vergi bəyannaməsinin hazırlanması və təqdimi','Gəlirlərin sənədli uçotu','E-qaimələr və bank çıxarışlarının yoxlanması','Dövriyyə həddinə nəzarət','Vergi ödənişləri üzrə xatırlatma','Aylıq qısa hesabat']],
+  ['Sadələşdirilmiş, işçili','İşçisi olan sahibkarlar üçün',['Sadələşdirilmiş vergi bəyannaməsi','Əməkhaqqının hesablanması','Vahid bəyannamə: gəlir vergisi, DSMF, İTS, işsizlik sığortası','Əmək müqavilələrinin elektron qeydiyyatı','Gəlir və xərclərin uçotu','Aylıq qısa hesabat']],
+  ['Gəlir vergisi','Mənfəətdən vergi ödəyənlər üçün',['Gəlir vergisi bəyannaməsinin hazırlanması','Gəlir və xərclərin sənədli uçotu','Xərclərin vergi məqsədləri üçün əsaslandırılması','Cari vergi ödənişlərinin hesablanması','E-qaimələr və bank çıxarışları','Aylıq qısa hesabat']],
+  ['ƏDV ödəyicisi','ƏDV qeydiyyatında olanlar üçün',['Aylıq ƏDV bəyannaməsi','E-qaimə-fakturaların yoxlanması və əvəzləşdirmə','ƏDV depozit hesabı üzrə nəzarət','Gəlir vergisi bəyannaməsi','Alış və satış uçotu','Aylıq qısa hesabat']]]},
+ mmc:{t:'MMC',c:[
+  ['Sadələşdirilmiş vergi','Kiçik şirkətlər üçün',['Sadələşdirilmiş vergi bəyannaməsi','Mühasibat uçotu ERP sistemində: kassa, bank, qaimələr','Əməkhaqqı və vahid bəyannamə','Təsisçi ilə hesablaşmaların uçotu','İllik maliyyə hesabatı','Aylıq qısa hesabat']],
+  ['Mənfəət vergisi','ƏDV ödəyicisi olmayan şirkətlər üçün',['Mənfəət vergisi bəyannaməsi və cari ödənişlər','Tam mühasibat uçotu: kassa, bank, anbar','Əməkhaqqı və vahid bəyannamə','Əmlak vergisi bəyannaməsi','İllik maliyyə hesabatı','Aylıq idarəetmə hesabatı']],
+  ['ƏDV ödəyicisi','Ticarət və xidmət şirkətləri üçün',['Aylıq ƏDV bəyannaməsi və ƏDV depozit hesabı','Mənfəət vergisi bəyannaməsi','E-qaimələr, alış-satış və anbar uçotu','Əməkhaqqı və vahid bəyannamə','İllik maliyyə hesabatı','Aylıq idarəetmə hesabatı']]]}
 };
-const FEAT=['Vergi bəyannamələrinin hazırlanması və təqdimi','Qaimələr, kassa və bank uçotu','Əməkhaqqı və sığorta hesabatları','Son tarixlərə nəzarət','Aylıq qısa hesabat','1 iş günü ərzində cavab'];
-let cur='fs';const nc=v=>Math.round(v*0.9/5)*5;
 function draw(){
  for(const k of Object.keys(P)){const g=P[k],el=document.getElementById('plans-'+k);
-  el.innerHTML=g.c.map(x=>`<div class="plan"><h3>${x[0]}</h3><div class="sm">${x[1]}</div><ul>${FEAT.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">Təklif alın</a></div>`).join('');
+  el.innerHTML=g.c.map(x=>`<div class="plan"><h3>${x[0]}</h3><div class="sm">${x[1]}</div><ul>${x[2].map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">Təklif alın</a></div>`).join('');
   el.style.gridTemplateColumns=innerWidth>1000?'repeat(4,1fr)':innerWidth>640?'1fr 1fr':'1fr';}
 }
 draw();addEventListener('resize',draw);
