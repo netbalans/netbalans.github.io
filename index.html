@@ -6,9 +6,9 @@
 <title>NetBalans · Onlayn mühasibat və vergi xidmətləri</title>
 <meta name="description" content="NetBalans: fərdi sahibkarlar və MMC-lər üçün onlayn mühasibat uçotu, vergi bəyannamələri, əməkhaqqı və maliyyə hesabatları. Bakı.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0F1B2D;--navy:#14233A;--green:#12A374;--green-d:#0C7D58;--gold:#C9A25B;--paper:#F7F6F2;--line:#E4E2DC;--line2:rgba(255,255,255,.12);--muted:#5B6474;--serif:"Source Serif 4",Georgia,serif}
+:root{--ink:#0F1B2D;--navy:#14233A;--green:#12A374;--green-d:#0C7D58;--gold:#C9A25B;--paper:#F7F6F2;--line:#E4E2DC;--line2:rgba(255,255,255,.12);--muted:#5B6474;--serif:Inter,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.65 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -263,6 +263,68 @@ footer .about{margin:18px 0 0;max-width:300px}
  body{padding-bottom:70px}
  .exit .box{padding:30px}.exit .row2{grid-template-columns:1fr}
 }
+
+/* v4: canlı rənglər */
+:root{--green:#10B981;--green-d:#059669;--teal:#0EA5A4;--blue:#3B82F6;--violet:#8B5CF6;--amber:#F59E0B;--coral:#F97362;--gold:#F5B83D;--paper:#F0FDF8}
+.btn.g{background:linear-gradient(135deg,#10B981,#0EA5A4);box-shadow:0 8px 20px rgba(16,185,129,.35)}
+.btn.g:hover{background:linear-gradient(135deg,#059669,#0D9488);transform:translateY(-1px)}
+.offer{background:linear-gradient(90deg,#F59E0B,#F97362 55%,#EC4899)}
+.offer b{color:#fff}
+.hero{background:radial-gradient(1200px 600px at 85% 10%,rgba(16,185,129,.35),transparent 60%),radial-gradient(900px 500px at 10% 100%,rgba(59,130,246,.35),transparent 60%),linear-gradient(135deg,#0B1A33,#0F2F4F 55%,#0B4A4F)}
+.hero .kicker{color:#FCD34D}
+h1 span{background:linear-gradient(90deg,#34D399,#22D3EE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc:before{background:linear-gradient(90deg,#10B981,#3B82F6,#8B5CF6,#F59E0B)}
+.chips button.on{background:linear-gradient(135deg,#10B981,#0EA5A4);border-color:transparent}
+.res{background:linear-gradient(135deg,#ECFDF5,#EFF6FF);border-color:#BBF7D0}
+.res .new{color:#059669}
+.pillars{background:linear-gradient(90deg,#0B1A33,#0E3A4A)}
+.pillars .wrap>div:nth-child(1) b{color:#34D399}.pillars .wrap>div:nth-child(2) b{color:#60A5FA}
+.pillars .wrap>div:nth-child(3) b{color:#C4B5FD}.pillars .wrap>div:nth-child(4) b{color:#FCD34D}
+.kicker{color:#059669}
+.paper{background:linear-gradient(180deg,#F0FDF8,#EFF6FF)}
+.pain .bad{background:#FFF7F5}
+.pain .bad li:before{background:#FEE2E2;color:#DC2626}
+.pain .good{background:linear-gradient(160deg,#064E3B,#0F766E 60%,#0E7490)}
+.pain .good li:before{background:rgba(255,255,255,.18);color:#6EE7B7}
+.svc{border:0;gap:18px}
+.svc article{border:1px solid #E5E7EB;border-radius:14px;border-top:4px solid var(--c,#10B981);transition:.2s}
+.svc article:hover{background:#fff;transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.10)}
+.svc article .n{display:inline-flex;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;background:var(--cb,#D1FAE5);color:var(--c,#059669)}
+.svc article:nth-child(1){--c:#059669;--cb:#D1FAE5}.svc article:nth-child(2){--c:#2563EB;--cb:#DBEAFE}
+.svc article:nth-child(3){--c:#7C3AED;--cb:#EDE9FE}.svc article:nth-child(4){--c:#D97706;--cb:#FEF3C7}
+.svc article:nth-child(5){--c:#E11D48;--cb:#FFE4E6}.svc article:nth-child(6){--c:#0D9488;--cb:#CCFBF1}
+.who .col{border-radius:16px;border-top:5px solid #10B981}
+.who .col+.col{border-top-color:#3B82F6}
+.tabs button.on{background:linear-gradient(135deg,#10B981,#0EA5A4)}
+.plans{border:0;gap:16px;background:transparent}
+.plan{border:1px solid #E5E7EB;border-radius:16px;background:#fff}
+.plan.rec{background:linear-gradient(160deg,#064E3B,#0F766E 55%,#0E7490);border-color:transparent;box-shadow:0 24px 50px rgba(15,118,110,.35);transform:translateY(-6px)}
+.plan .badge{background:linear-gradient(90deg,#F59E0B,#F97362);color:#fff;border-radius:20px}
+.plan .was{color:#059669}.plan.rec .was{color:#A7F3D0}
+.plan li:before{border-color:#10B981}.plan.rec li:before{border-color:#6EE7B7}
+table{border-radius:12px;overflow:hidden}
+.step .n{background:linear-gradient(135deg,#10B981,#3B82F6);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.step:nth-child(2) .n{background-image:linear-gradient(135deg,#3B82F6,#8B5CF6)}
+.step:nth-child(3) .n{background-image:linear-gradient(135deg,#8B5CF6,#EC4899)}
+.step:nth-child(4) .n{background-image:linear-gradient(135deg,#F59E0B,#F97362)}
+.cta-band{background:linear-gradient(120deg,#059669,#0EA5A4 50%,#2563EB)}
+.cta-band:before{background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+.cta-band p{color:#E0F2FE}
+.cta-band .btn.g{background:#fff;color:#065F46;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.contact{background:radial-gradient(900px 500px at 90% 0%,rgba(16,185,129,.28),transparent 60%),linear-gradient(135deg,#0B1A33,#0F2F4F)}
+.contact .kicker{color:#FCD34D}
+.cl svg{fill:#34D399}
+form{border-radius:16px;border-top:5px solid #10B981}
+summary:after{border-color:#10B981}
+details[open] summary{color:#059669}
+.exit .box:before{background:linear-gradient(90deg,#10B981,#3B82F6,#F59E0B)}
+.util{background:#081426}
+
+/* v5: şrift */
+h1,h2,.serif,.calc h3,.who h3,.tbls h3,form h3,.res .big,.plan .amt,.strip b,.step .n,.statement b,.pillars b,.svc .n,.pain h3{font-family:Inter,"Segoe UI",Arial,sans-serif!important;font-weight:800;letter-spacing:-.025em}
+.res .big,.plan .amt{font-weight:800;letter-spacing:-.03em}
+.azn{font-family:"Segoe UI",Inter,Arial,sans-serif;font-weight:600;font-size:.82em;margin-left:.08em}
+.calc h3,.who h3,.tbls h3,form h3,.pain h3{font-weight:700}
 </style>
 </head>
 <body>
@@ -328,7 +390,7 @@ footer .about{margin:18px 0 0;max-width:300px}
  <div class="head reveal"><div><div class="kicker">Tanış gəlir?</div><h2>Mühasibatı sonraya saxlamaq baha başa gəlir</h2></div><p>Kiçik biznesdə vergi problemlərinin çoxu böyük qərarlardan yox, unudulan son tarixlərdən və nizamsız sənədlərdən yaranır.</p></div>
  <div class="pain reveal">
   <div class="bad"><h3>Mühasibsiz</h3><ul>
-   <li>Bəyannamə gecikir<small>Hər gecikdirilmiş bəyannamə üçün 40 ₼ maliyyə sanksiyası</small></li>
+   <li>Bəyannamə gecikir<small>Hər gecikdirilmiş bəyannamə üçün 40 <span class="azn">₼</span> maliyyə sanksiyası</small></li>
    <li>Vergi vaxtında ödənilmir<small>Hər gecikmiş gün üçün borcun 0,1%-i qədər faiz</small></li>
    <li>Sənədlər dağınıq qalır<small>Yoxlama zamanı əsaslandırmaq çətinləşir</small></li>
    <li>Vaxtınız rəqəmlərə gedir<small>Biznesi böyütmək əvəzinə qaimə və hesabat</small></li></ul></div>
@@ -374,10 +436,10 @@ footer .about{margin:18px 0 0;max-width:300px}
  <p class="pnote">Göstərilən qiymətlər 0–5 işçi və ayda 30-a qədər əməliyyat üçün başlanğıc qiymətdir. Yeni müştərilər üçün ilk 3 ay təxminən 10% endirim tətbiq olunur. 50-dən çox işçisi olan şirkətlər üçün qiymət razılaşma əsasında müəyyən edilir.</p>
  <div class="tbls reveal">
   <div><h3>Xüsusi rejimlər</h3><table>
-   <tr><td>Fərdi sahibkar, sabit məbləğdə vergi</td><td>20 ₼/ay · 150 ₼/il</td></tr>
-   <tr><td>Fiziki şəxs, illik gəlir bəyannaməsi</td><td>50 ₼/il</td></tr></table></div>
+   <tr><td>Fərdi sahibkar, sabit məbləğdə vergi</td><td>20 <span class="azn">₼</span>/ay · 150 <span class="azn">₼</span>/il</td></tr>
+   <tr><td>Fiziki şəxs, illik gəlir bəyannaməsi</td><td>50 <span class="azn">₼</span>/il</td></tr></table></div>
   <div><h3>Birdəfəlik xidmətlər</h3><table>
-   <tr><td>VÖEN alınması</td><td>25 ₼</td></tr><tr><td>MMC-nin dövlət qeydiyyatı</td><td>135 ₼</td></tr><tr><td>Uçotun qurulması</td><td>135 ₼</td></tr><tr><td>Uçotun bərpası (1 ay üçün)</td><td>55 ₼</td></tr><tr><td>Bəyannamənin hazırlanması</td><td>35 ₼</td></tr><tr><td>İllik maliyyə hesabatı</td><td>90 ₼</td></tr><tr><td>Fəaliyyətin dayandırılması</td><td>55 ₼</td></tr><tr><td>Məsləhət (1 saat)</td><td>25 ₼</td></tr><tr><td>Vergi yoxlamasında dəstək</td><td>225 ₼</td></tr></table></div>
+   <tr><td>VÖEN alınması</td><td>25 <span class="azn">₼</span></td></tr><tr><td>MMC-nin dövlət qeydiyyatı</td><td>135 <span class="azn">₼</span></td></tr><tr><td>Uçotun qurulması</td><td>135 <span class="azn">₼</span></td></tr><tr><td>Uçotun bərpası (1 ay üçün)</td><td>55 <span class="azn">₼</span></td></tr><tr><td>Bəyannamənin hazırlanması</td><td>35 <span class="azn">₼</span></td></tr><tr><td>İllik maliyyə hesabatı</td><td>90 <span class="azn">₼</span></td></tr><tr><td>Fəaliyyətin dayandırılması</td><td>55 <span class="azn">₼</span></td></tr><tr><td>Məsləhət (1 saat)</td><td>25 <span class="azn">₼</span></td></tr><tr><td>Vergi yoxlamasında dəstək</td><td>225 <span class="azn">₼</span></td></tr></table></div>
  </div>
 </div></section>
 
@@ -453,7 +515,7 @@ let cur='fs';const nc=v=>Math.round(v*0.9/5)*5;
 function draw(){
  document.getElementById('tabs').innerHTML=Object.keys(P).map(k=>`<button class="${k===cur?'on':''}" onclick="cur='${k}';draw()">${P[k].t}</button>`).join('');
  const g=P[cur],el=document.getElementById('plans');
- el.innerHTML=g.c.map((x,i)=>`<div class="plan${i===g.rec?' rec':''}">${i===g.rec?'<span class="badge">Tövsiyə edilən</span>':''}<h3>${x[0]}</h3><div class="sm">${x[1]}</div><div class="amt">${x[2]} ₼</div><div class="per">aylıq, başlanğıc qiymət</div><div class="was">İlk 3 ay: ${nc(x[2])} ₼</div><ul>${FEAT.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">Müraciət et</a></div>`).join('');
+ el.innerHTML=g.c.map((x,i)=>`<div class="plan${i===g.rec?' rec':''}">${i===g.rec?'<span class="badge">Tövsiyə edilən</span>':''}<h3>${x[0]}</h3><div class="sm">${x[1]}</div><div class="amt">${x[2]} <span class="azn">₼</span></div><div class="per">aylıq, başlanğıc qiymət</div><div class="was">İlk 3 ay: ${nc(x[2])} <span class="azn">₼</span></div><ul>${FEAT.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">Müraciət et</a></div>`).join('');
  el.style.gridTemplateColumns=innerWidth>1000?`repeat(${g.c.length},1fr)`:innerWidth>640?'1fr 1fr':'1fr';
 }
 draw();addEventListener('resize',draw);
@@ -463,13 +525,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
  const a=document.createElement('a');a.href='https://wa.me/994708468584?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();});
 </script>
 <div class="mbar"><a class="c" href="tel:+994708468584"><svg class="i"><use href="#i-ph"/></svg>Zəng et</a><a class="w" href="https://wa.me/994708468584" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32"><use href="#i-wa"/></svg>WhatsApp</a></div>
-<div class="exit" id="exit" role="dialog" aria-modal="true"><div class="box">
- <button class="x" aria-label="Bağla" onclick="closeExit()">×</button>
- <div class="kicker">Getməzdən əvvəl</div>
- <h3>Vergi rejiminiz düzgündürmü? Pulsuz yoxlayaq.</h3>
- <p>Biznesinizi qısa təsvir edin, sizə uyğun vergi rejimini və aylıq qiyməti 1 iş günü ərzində bildirək. Heç bir öhdəlik yoxdur.</p>
- <div class="row2"><a class="btn g" href="https://wa.me/994708468584?text=Salam%2C%20NetBalans!%20Pulsuz%20m%C9%99sl%C9%99h%C9%99t%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener" onclick="closeExit()">WhatsApp-a yazın</a><a class="btn dark" href="#kalk" onclick="closeExit()">Qiyməti hesablayın</a></div>
-</div></div>
+
 
 <script>
 /* kalkulyator */
@@ -489,7 +545,7 @@ function kalk(){
  let msg;
  if(add===null){big.innerHTML='Razılaşma';nw.textContent='50-dən çox işçi üçün fərdi təklif';lbl.textContent='Qiymət';msg=`${CT[ct].t}, ${r[1]}, 50-dən çox işçi. Fərdi təklif almaq istəyirəm.`}
  else{const full=base+add,n=r[0]==='fs5'?full:Math.round(full*0.9/5)*5;lbl.textContent='Aylıq xidmət haqqı, başlayaraq';
-  if(r[0]==='fs5'){big.innerHTML=`${full} ₼`;nw.textContent='və ya illik 150 ₼'}else{big.innerHTML=`${n} ₼<s>${full} ₼</s>`;nw.textContent='ilk 3 ay, sonra '+full+' ₼'}
+  if(r[0]==='fs5'){big.innerHTML=`${full} <span class="azn">₼</span>`;nw.textContent='və ya illik 150 ₼'}else{big.innerHTML=`${n} <span class="azn">₼</span><s>${full} <span class="azn">₼</span></s>`;nw.textContent='ilk 3 ay, sonra '+full+' ₼'}
   msg=`${CT[ct].t}, ${r[1]}${showEmp?', işçi sayı: '+EMP[ce][0]:''}. Kalkulyatorda ${r[0]==='fs5'?full:n} ₼ göstərdi, ətraflı məlumat almaq istəyirəm.`}
  document.getElementById('rBtn').href='https://wa.me/994708468584?text='+encodeURIComponent('Salam, NetBalans! '+msg);
 }
@@ -497,13 +553,7 @@ document.getElementById('cReg').addEventListener('change',kalk);kalk();
 /* reveal */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
-/* çıxış pəncərəsi: bir dəfə, 10 saniyədən sonra */
-let exitShown=false;try{exitShown=sessionStorage.getItem('nbExit')==='1'}catch(e){}
-const t0=Date.now();
-document.addEventListener('mouseout',e=>{if(exitShown||e.relatedTarget||e.clientY>10||Date.now()-t0<10000)return;exitShown=true;try{sessionStorage.setItem('nbExit','1')}catch(e){}document.getElementById('exit').classList.add('on')});
-function closeExit(){document.getElementById('exit').classList.remove('on')}
-document.getElementById('exit').addEventListener('click',e=>{if(e.target.id==='exit')closeExit()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeExit()});
+
 </script>
 </body>
 </html>
