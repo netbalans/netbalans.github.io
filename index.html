@@ -345,6 +345,15 @@ form .sendrow .btn{width:100%}
 .plan{border:1px solid #D9DEE5!important;border-radius:14px!important;background:#fff!important;padding:28px 24px!important;box-shadow:0 4px 14px rgba(14,26,43,.05);border-left:1px solid #D9DEE5!important;border-top:4px solid var(--green)!important}
 .plan.rec{transform:none!important}
 .plan .sm{min-height:auto;margin-bottom:6px}
+
+/* v9 dil seçimi */
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;padding:3px;gap:2px}
+.lang button{border:0;background:none;padding:6px 9px;font:600 12.5px Inter,"Segoe UI",sans-serif;color:var(--muted);cursor:pointer;border-radius:3px;letter-spacing:.03em}
+.lang button:hover{color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+.nav>.btn{white-space:nowrap}.brand .nm small{white-space:nowrap}
+@media(max-width:1180px){.nav{gap:26px}.links{gap:22px}}
+@media(max-width:1000px){.lang{margin-left:auto}.nav{gap:14px}.menu{margin-left:0}}
 </style>
 </head>
 <body>
@@ -375,7 +384,8 @@ form .sendrow .btn{width:100%}
  <nav class="links" id="links">
   <a href="#xidmetler">Xidmətlər</a><a href="#musteriler">Müştərilər</a><a href="#paketler">Paketlər</a><a href="#proses">Proses</a><a href="#suallar">Suallar</a><a href="#elaqe">Əlaqə</a>
  </nav>
- <a class="btn g" href="#elaqe">Məsləhət alın</a>
+ <div class="lang" id="lang" role="group" aria-label="Dil / Язык / Language"><button type="button" data-l="az">AZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
+ <a class="btn g" href="#elaqe" data-tk="cta">Məsləhət alın</a>
  <button class="menu" aria-label="Menyu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
 </div></header>
 
@@ -528,17 +538,197 @@ const P={
   ['Mənfəət vergisi','ƏDV ödəyicisi olmayan şirkətlər üçün',['Mənfəət vergisi bəyannaməsi və cari ödənişlər','Tam mühasibat uçotu: kassa, bank, anbar','Əməkhaqqı və vahid bəyannamə','Əmlak vergisi bəyannaməsi','İllik maliyyə hesabatı','Aylıq idarəetmə hesabatı']],
   ['ƏDV ödəyicisi','Ticarət və xidmət şirkətləri üçün',['Aylıq ƏDV bəyannaməsi və ƏDV depozit hesabı','Mənfəət vergisi bəyannaməsi','E-qaimələr, alış-satış və anbar uçotu','Əməkhaqqı və vahid bəyannamə','İllik maliyyə hesabatı','Aylıq idarəetmə hesabatı']]]}
 };
+const T={
+"NetBalans · Onlayn mühasibat və vergi xidmətləri":["NetBalans · Онлайн бухгалтерские и налоговые услуги","NetBalans · Online accounting and tax services"],
+"Mühasibat və vergi":["Бухгалтерия и налоги","Accounting & tax"],
+"Xidmətlər":["Услуги","Services"],
+"Müştərilər":["Клиенты","Clients"],
+"Paketlər":["Пакеты","Packages"],
+"Proses":["Процесс","Process"],
+"Suallar":["Вопросы","FAQ"],
+"Əlaqə":["Контакты","Contact"],
+"Məsləhət alın":["Получить консультацию","Get a consultation"],
+"Onlayn mühasibat xidmətləri · Bakı":["Онлайн бухгалтерские услуги · Баку","Online accounting services · Baku"],
+"Uçotunuz qaydasında, vergiləriniz":["Учёт в порядке, налоги —","Your books in order, your taxes"],
+"vaxtında":["вовремя","on time"],
+"NetBalans fərdi sahibkarlar və MMC-lər üçün mühasibat uçotunu, vergi bəyannamələrini və əməkhaqqını tam şəkildə üzərinə götürür. Siz biznesinizlə məşğul olun, rəqəmlər bizim məsuliyyətimizdədir.":["NetBalans полностью берёт на себя бухгалтерский учёт, налоговые декларации и расчёт зарплаты для индивидуальных предпринимателей и ООО. Вы занимаетесь бизнесом — за цифры отвечаем мы.","NetBalans takes full care of bookkeeping, tax returns and payroll for sole proprietors and LLCs. You run your business, we take responsibility for the numbers."],
+"Bütün paketlər":["Все пакеты","All packages"],
+"Aylıq hesabat":["Ежемесячный отчёт","Monthly report"],
+"Nümunə MMC · Noyabr":["Пример ООО · Ноябрь","Sample LLC · November"],
+"Nümunə":["Пример","Sample"],
+"Satış":["Продажи","Sales"],
+"Xərclər":["Расходы","Expenses"],
+"Mənfəət":["Прибыль","Profit"],
+"ƏDV bəyannaməsi":["Декларация по НДС","VAT return"],
+"Təqdim olunub":["Подана","Filed"],
+"Vahid bəyannamə":["Единая декларация","Unified return"],
+"Mənfəət vergisi avansı":["Аванс по налогу на прибыль","Profit tax advance"],
+"15 dekabr":["15 декабря","15 December"],
+"Rəsmi müqavilə":["Официальный договор","Formal contract"],
+"Hüquq və öhdəliklər müqavilə ilə tənzimlənir":["Права и обязанности закреплены договором","Rights and obligations set out in a contract"],
+"Tam məxfilik":["Полная конфиденциальность","Full confidentiality"],
+"Məlumatlarınız üçüncü şəxslərə ötürülmür":["Ваши данные не передаются третьим лицам","Your data is never shared with third parties"],
+"Vaxtında təqdim":["Подача в срок","Filed on time"],
+"Bütün bəyannamələr qanuni müddətdə":["Все декларации в установленный законом срок","Every return within the legal deadline"],
+"1 iş günü":["1 рабочий день","1 business day"],
+"Hər sorğuya cavab müddəti":["Срок ответа на любой запрос","Response time for every request"],
+"NetBalans ilə":["С NetBalans","With NetBalans"],
+"Uçotunuz etibarlı əllərdə":["Ваш учёт в надёжных руках","Your books in safe hands"],
+"Mühasibat və vergi işlərinizi sistemli şəkildə üzərimizə götürürük. Siz biznesinizi idarə edirsiniz, rəqəmlər və son tarixlər bizim məsuliyyətimizdədir.":["Мы системно берём на себя бухгалтерию и налоги. Вы управляете бизнесом, а за цифры и сроки отвечаем мы.","We take on your accounting and tax work systematically. You manage your business, we are responsible for the numbers and deadlines."],
+"Son tarixlərə tam nəzarət":["Полный контроль сроков","Full control of deadlines"],
+"Hər müştəri üçün fərdi vergi təqvimi aparırıq. Bəyannamələr qanuni müddətdə hazırlanır və təqdim olunur, gecikmə və sanksiya riski aradan qalxır.":["Для каждого клиента ведём индивидуальный налоговый календарь. Декларации готовятся и подаются в срок, риск просрочек и санкций исключён.","We keep an individual tax calendar for every client. Returns are prepared and filed on time, removing the risk of delays and penalties."],
+"Ödənişlər əvvəlcədən bilinir":["Платежи известны заранее","Payments known in advance"],
+"Hansı vergini, nə vaxt və hansı məbləğdə ödəyəcəyinizi öncədən bildiririk. Maliyyə planlaması sürprizsiz aparılır.":["Заранее сообщаем, какой налог, когда и в какой сумме нужно заплатить. Финансовое планирование без сюрпризов.","We tell you in advance which tax to pay, when and how much. Financial planning without surprises."],
+"Peşəkar proqramda uçot":["Учёт в профессиональной программе","Bookkeeping in professional software"],
+"Bütün əməliyyatlar ERP sistemində aparılır: qaimələr, kassa, bank, anbar və əməkhaqqı bir yerdə, dəqiq və yoxlanıla bilən formada.":["Все операции ведутся в ERP-системе: накладные, касса, банк, склад и зарплата в одном месте — точно и прозрачно.","All transactions are kept in an ERP system: invoices, cash, bank, inventory and payroll in one place, accurate and verifiable."],
+"Rəqəmsal arxiv":["Цифровой архив","Digital archive"],
+"Sənədləriniz səliqəli rəqəmsal arxivdə saxlanılır. Vergi yoxlaması və ya sorğu zamanı lazım olan sənəd dərhal tapılır.":["Ваши документы хранятся в упорядоченном цифровом архиве. При налоговой проверке или запросе нужный документ находится сразу.","Your documents are kept in a tidy digital archive. During a tax audit or request, any document is found immediately."],
+"Aydın aylıq hesabat":["Понятный ежемесячный отчёт","Clear monthly report"],
+"Hər ay gəlir, xərc, vergi öhdəlikləri və borclar barədə qısa və anlaşıqlı hesabat alırsınız. Biznesinizin vəziyyətini rəqəmlərlə görürsünüz.":["Каждый месяц вы получаете краткий и понятный отчёт о доходах, расходах, налоговых обязательствах и долгах. Состояние бизнеса — в цифрах.","Every month you receive a short, clear report on income, expenses, tax liabilities and debts. You see your business in numbers."],
+"Daimi əlaqə və məxfilik":["Постоянная связь и конфиденциальность","Constant contact and confidentiality"],
+"Suallarınıza 1 iş günü ərzində cavab veririk. Maliyyə məlumatlarınız müqavilə ilə qorunur və üçüncü şəxslərə ötürülmür.":["Отвечаем на вопросы в течение 1 рабочего дня. Ваши финансовые данные защищены договором и не передаются третьим лицам.","We answer your questions within 1 business day. Your financial data is protected by contract and never shared with third parties."],
+"Mühasibatlığın bütün dövrü bir mərkəzdə":["Полный цикл бухгалтерии в одном месте","The full accounting cycle in one place"],
+"Qeydiyyatdan illik maliyyə hesabatına qədər biznesinizin uçot və vergi işlərini sistemli şəkildə aparırıq.":["От регистрации до годовой финансовой отчётности — системно ведём учёт и налоги вашего бизнеса.","From registration to annual financial statements, we handle your business's accounting and taxes systematically."],
+"Vergi bəyannamələri":["Налоговые декларации","Tax returns"],
+"Sadələşdirilmiş vergi, ƏDV, mənfəət və gəlir vergisi bəyannamələrinin hazırlanması və elektron təqdimi.":["Подготовка и электронная подача деклараций по упрощённому налогу, НДС, налогу на прибыль и подоходному налогу.","Preparation and electronic filing of simplified tax, VAT, profit tax and income tax returns."],
+"Mühasibat uçotu":["Бухгалтерский учёт","Bookkeeping"],
+"Qaimələrin, kassa və bank əməliyyatlarının, anbar hərəkətinin ERP sistemində aparılması.":["Ведение накладных, кассовых и банковских операций, движения склада в ERP-системе.","Recording invoices, cash and bank transactions and inventory movements in an ERP system."],
+"Əməkhaqqı və kadr uçotu":["Зарплата и кадровый учёт","Payroll and HR records"],
+"Əməkhaqqının hesablanması, DSMF və icbari sığorta haqları, vahid bəyannamə, əmək müqavilələri.":["Расчёт зарплаты, взносы в ГФСЗ и обязательное страхование, единая декларация, трудовые договоры.","Payroll calculation, social security and mandatory insurance contributions, unified return, employment contracts."],
+"Dövlət qeydiyyatı":["Государственная регистрация","State registration"],
+"Fərdi sahibkar kimi VÖEN alınması, MMC-nin qeydiyyatı və uçotun ilkin qurulması.":["Получение ИНН (VÖEN) для ИП, регистрация ООО и первоначальная постановка учёта.","Obtaining a tax ID (VÖEN) as a sole proprietor, LLC registration and initial accounting setup."],
+"Maliyyə hesabatları":["Финансовая отчётность","Financial statements"],
+"İllik maliyyə hesabatlarının hazırlanması və rəhbərlik üçün aylıq idarəetmə hesabatı.":["Подготовка годовой финансовой отчётности и ежемесячный управленческий отчёт для руководства.","Annual financial statements and a monthly management report for leadership."],
+"Uçotun bərpası və yoxlamalar":["Восстановление учёта и проверки","Accounting recovery and audits"],
+"Keçmiş dövrlər üzrə uçotun bərpası və vergi yoxlamaları zamanı peşəkar dəstək.":["Восстановление учёта за прошлые периоды и профессиональная поддержка при налоговых проверках.","Restoring accounts for past periods and professional support during tax audits."],
+"Hər vergi rejimi üçün ayrıca yanaşma":["Отдельный подход к каждому налоговому режиму","A dedicated approach for every tax regime"],
+"İş həcmi vergi ödəyicisinin növündən asılıdır. Ona görə xidmət paketləri hər kateqoriya üçün ayrıca hazırlanıb.":["Объём работы зависит от типа налогоплательщика, поэтому пакеты услуг разработаны отдельно для каждой категории.","The workload depends on the type of taxpayer, so service packages are designed separately for each category."],
+"Fərdi sahibkarlar":["Индивидуальные предприниматели","Sole proprietors"],
+"Onlayn satıcılar, xidmət göstərənlər, kiçik ticarət":["Онлайн-продавцы, сфера услуг, малая торговля","Online sellers, service providers, small retail"],
+"Sadələşdirilmiş vergi":["Упрощённый налог","Simplified tax"],
+"işçili və işçisiz":["с сотрудниками и без","with or without staff"],
+"Gəlir vergisi":["Подоходный налог","Income tax"],
+"mənfəətdən vergi":["налог с прибыли","tax on profit"],
+"ƏDV ödəyicisi":["Плательщик НДС","VAT payer"],
+"ƏDV qeydiyyatında":["зарегистрированные по НДС","VAT-registered"],
+"Sabit məbləğdə vergi":["Фиксированный налог","Fixed tax"],
+"illik və ya aylıq":["ежегодно или ежемесячно","annual or monthly"],
+"Məhdud məsuliyyətli cəmiyyətlər":["Общества с ограниченной ответственностью","Limited liability companies"],
+"Ticarət, xidmət və istehsal şirkətləri":["Торговые, сервисные и производственные компании","Trading, service and manufacturing companies"],
+"kiçik şirkətlər":["малые компании","small companies"],
+"Mənfəət vergisi":["Налог на прибыль","Profit tax"],
+"ƏDV-siz şirkətlər":["компании без НДС","non-VAT companies"],
+"topdan və pərakəndə satış":["оптовая и розничная торговля","wholesale and retail"],
+"Anbar uçotu":["Складской учёт","Inventory accounting"],
+"mal hərəkəti olan şirkətlər":["компании с движением товаров","companies moving goods"],
+"Xidmət paketləri":["Пакеты услуг","Service packages"],
+"Paket vergi rejiminizə, işçi sayına və aylıq əməliyyat həcminə görə seçilir. Müqavilə 1 il müddətinə bağlanır, qiymət fərdi təklif şəklində təqdim olunur.":["Пакет подбирается по налоговому режиму, числу сотрудников и ежемесячному объёму операций. Договор заключается на 1 год, цена предоставляется в виде индивидуального предложения.","The package is chosen by tax regime, headcount and monthly transaction volume. The contract runs for 1 year and the price is given as an individual offer."],
+"Məhdud məsuliyyətli cəmiyyətlər (MMC)":["Общества с ограниченной ответственностью (ООО)","Limited liability companies (LLC)"],
+"Xüsusi rejimlər":["Особые режимы","Special regimes"],
+"Sabit məbləğdə vergi ödəyən fərdi sahibkarlar":["ИП, уплачивающие фиксированный налог","Sole proprietors paying fixed tax"],
+"Fiziki şəxslər üçün illik gəlir bəyannaməsi":["Годовая декларация о доходах для физических лиц","Annual income return for individuals"],
+"Birdəfəlik xidmətlər":["Разовые услуги","One-off services"],
+"VÖEN alınması":["Получение ИНН (VÖEN)","Obtaining a tax ID (VÖEN)"],
+"MMC-nin dövlət qeydiyyatı":["Государственная регистрация ООО","LLC state registration"],
+"Uçotun qurulması":["Постановка учёта","Accounting setup"],
+"Uçotun bərpası":["Восстановление учёта","Accounting recovery"],
+"Bəyannamənin hazırlanması":["Подготовка декларации","Preparing a tax return"],
+"İllik maliyyə hesabatı":["Годовая финансовая отчётность","Annual financial statements"],
+"Fəaliyyətin dayandırılması":["Прекращение деятельности","Closing a business"],
+"Fərdi məsləhət":["Индивидуальная консультация","Individual consultation"],
+"Vergi yoxlamasında dəstək":["Поддержка при налоговой проверке","Support during a tax audit"],
+"Əməkdaşlıq necə başlayır":["Как начинается сотрудничество","How we start working together"],
+"İlk müraciətdən aylıq xidmətə keçid adətən bir neçə gün çəkir.":["Переход от первого обращения к ежемесячному обслуживанию обычно занимает несколько дней.","Moving from first contact to monthly service usually takes a few days."],
+"İlkin məsləhət":["Первичная консультация","Initial consultation"],
+"Biznesinizi, vergi rejiminizi və uçotun mövcud vəziyyətini öyrənirik.":["Изучаем ваш бизнес, налоговый режим и текущее состояние учёта.","We learn about your business, tax regime and the current state of your books."],
+"Kommersiya təklifi":["Коммерческое предложение","Commercial offer"],
+"Sizə uyğun paket və qiyməti yazılı təklif şəklində təqdim edirik.":["Предлагаем подходящий пакет и цену в письменном виде.","We present a suitable package and price as a written offer."],
+"Müqavilə":["Договор","Contract"],
+"1 illik xidmət müqaviləsi bağlanır, sənədlərin təhvil qaydası razılaşdırılır.":["Заключается договор на 1 год, согласуется порядок передачи документов.","A one-year service contract is signed and the document handover process is agreed."],
+"Aylıq xidmət":["Ежемесячное обслуживание","Monthly service"],
+"Sənədləri onlayn göndərirsiniz, uçot və bəyannamələr bizim tərəfimizdən aparılır.":["Вы отправляете документы онлайн, учёт и декларации ведём мы.","You send documents online, we handle the bookkeeping and returns."],
+"Tez-tez verilən suallar":["Частые вопросы","Frequently asked questions"],
+"Cavabını tapmadığınız sual varsa, bizə yazın.":["Если не нашли ответа на свой вопрос — напишите нам.","If you can't find your answer, write to us."],
+"Ofisə gəlməliyəm?":["Нужно ли приходить в офис?","Do I need to come to the office?"],
+"Xeyr. Xidmət tam onlayn göstərilir: sənədləri WhatsApp və ya e-poçt ilə göndərirsiniz, bəyannamələr elektron qaydada təqdim olunur.":["Нет. Обслуживание полностью онлайн: документы вы отправляете по WhatsApp или электронной почте, декларации подаются в электронном виде.","No. The service is fully online: you send documents via WhatsApp or email, and returns are filed electronically."],
+"Instagram-dan satış edirəm. VÖEN almalıyam?":["Продаю через Instagram. Нужен ли ИНН (VÖEN)?","I sell on Instagram. Do I need a tax ID (VÖEN)?"],
+"Satış davamlıdırsa, bu sahibkarlıq fəaliyyəti sayılır və VÖEN alınmalıdır. Əksər hallarda sadələşdirilmiş vergi tətbiq olunur. Qeydiyyat prosesini biz həyata keçiririk.":["Если продажи регулярные, это считается предпринимательской деятельностью и нужен ИНН. В большинстве случаев применяется упрощённый налог. Регистрацию мы берём на себя.","If you sell regularly, it counts as business activity and you need a tax ID. In most cases the simplified tax applies. We handle the registration."],
+"Bəyannamə gecikdirilərsə nə baş verir?":["Что будет, если опоздать с декларацией?","What happens if a return is late?"],
+"Gecikdirilmiş bəyannamə üçün maliyyə sanksiyası, vaxtında ödənilməyən vergi üçün isə hər gün faiz hesablanır. Bizimlə əməkdaşlıqda son tarixlərə nəzarət bizim öhdəliyimizdir.":["За просроченную декларацию применяется финансовая санкция, а на неуплаченный вовремя налог ежедневно начисляются проценты. При работе с нами контроль сроков — наша обязанность.","A late return incurs a financial penalty, and interest accrues daily on tax not paid on time. When you work with us, tracking deadlines is our responsibility."],
+"Əvvəlki dövrlərdə uçot aparılmayıb. Nə etmək olar?":["За прошлые периоды учёт не вёлся. Что делать?","No books were kept for past periods. What can be done?"],
+"Uçotun bərpası xidməti ilə keçmiş dövrləri qaydaya salır, daha sonra aylıq xidmətə keçirik.":["С помощью услуги восстановления учёта приводим прошлые периоды в порядок, а затем переходим на ежемесячное обслуживание.","With our accounting recovery service we put past periods in order, then move to monthly service."],
+"Məlumatlarımın məxfiliyi necə təmin olunur?":["Как обеспечивается конфиденциальность моих данных?","How is my data kept confidential?"],
+"Məxfilik öhdəliyi müqavilədə ayrıca bənd kimi qeyd olunur. Tərəflərin hüquq və öhdəlikləri bağlanan müqavilə əsasında tənzimlənir.":["Обязательство о конфиденциальности закреплено отдельным пунктом договора. Права и обязанности сторон регулируются заключённым договором.","Confidentiality is a separate clause in the contract. The rights and obligations of both parties are governed by the signed contract."],
+"Bizimlə əlaqə saxlayın":["Свяжитесь с нами","Get in touch"],
+"Vergi rejiminizi və sizə uyğun xidmət paketini birlikdə müəyyən edək. Sorğulara 1 iş günü ərzində cavab veririk.":["Давайте вместе определим ваш налоговый режим и подходящий пакет. Отвечаем на запросы в течение 1 рабочего дня.","Let's work out your tax regime and the right package together. We reply to requests within 1 business day."],
+"Telefon və WhatsApp":["Телефон и WhatsApp","Phone and WhatsApp"],
+"E-poçt":["Эл. почта","Email"],
+"Ünvan":["Адрес","Address"],
+"Bakı, Azərbaycan · onlayn xidmət":["Баку, Азербайджан · онлайн-обслуживание","Baku, Azerbaijan · online service"],
+"Müraciət forması":["Форма заявки","Request form"],
+"Məlumatları doldurun, sizinlə əlaqə saxlayaq.":["Заполните данные, и мы свяжемся с вами.","Fill in your details and we'll get in touch."],
+"Ad, soyad":["Имя, фамилия","Full name"],
+"Telefon":["Телефон","Phone"],
+"ad@mail.az":["name@mail.az","name@mail.com"],
+"Fəaliyyət növü":["Вид деятельности","Business type"],
+"Fərdi sahibkar":["Индивидуальный предприниматель","Sole proprietor"],
+"MMC":["ООО","LLC"],
+"Fiziki şəxs":["Физическое лицо","Individual"],
+"Hələ qeydiyyatda deyiləm":["Ещё не зарегистрирован(а)","Not registered yet"],
+"Qısa məlumat":["Кратко о вас","Short description"],
+"Məsələn: onlayn satış, 2 işçi, sadələşdirilmiş vergi":["Например: онлайн-продажи, 2 сотрудника, упрощённый налог","For example: online sales, 2 employees, simplified tax"],
+"WhatsApp-la":["Через WhatsApp","Via WhatsApp"],
+"E-poçtla":["По почте","Via email"],
+"Seçdiyiniz kanalda hazır mesaj açılacaq: WhatsApp-da və ya e-poçt proqramınızda.":["Готовое сообщение откроется в выбранном канале: в WhatsApp или в почтовой программе.","A ready message will open in the channel you choose: WhatsApp or your email app."],
+"Fərdi sahibkarlar və MMC-lər üçün onlayn mühasibat uçotu və vergi xidmətləri.":["Онлайн бухгалтерский учёт и налоговые услуги для ИП и ООО.","Online bookkeeping and tax services for sole proprietors and LLCs."],
+"Əməkhaqqı":["Зарплата","Payroll"],
+"Şirkət":["Компания","Company"],
+"Bakı, Azərbaycan":["Баку, Азербайджан","Baku, Azerbaijan"],
+"© 2026 NetBalans. Bütün hüquqlar qorunur.":["© 2026 NetBalans. Все права защищены.","© 2026 NetBalans. All rights reserved."],
+"Onlayn mühasibat və vergi xidmətləri":["Онлайн бухгалтерские и налоговые услуги","Online accounting and tax services"],
+"Zəng et":["Позвонить","Call"],
+"Təklif alın":["Получить предложение","Request an offer"]
+};
+const PL={
+ru:{fs:[
+ ['Упрощённый','Для ИП без сотрудников',['Подготовка и подача декларации по упрощённому налогу','Документальный учёт доходов','Проверка электронных счетов-фактур и банковских выписок','Контроль порога оборота','Напоминания о налоговых платежах','Краткий ежемесячный отчёт']],
+ ['Упрощённый, с сотрудниками','Для ИП с сотрудниками',['Декларация по упрощённому налогу','Расчёт зарплаты','Единая декларация: подоходный налог, ГФСЗ, ОМС, страхование от безработицы','Электронная регистрация трудовых договоров','Учёт доходов и расходов','Краткий ежемесячный отчёт']],
+ ['Подоходный налог','Для плательщиков налога с прибыли',['Подготовка декларации по подоходному налогу','Документальный учёт доходов и расходов','Обоснование расходов для налоговых целей','Расчёт текущих налоговых платежей','Электронные счета-фактуры и банковские выписки','Краткий ежемесячный отчёт']],
+ ['Плательщик НДС','Для зарегистрированных по НДС',['Ежемесячная декларация по НДС','Проверка электронных счетов-фактур и зачёт НДС','Контроль депозитного счёта НДС','Декларация по подоходному налогу','Учёт закупок и продаж','Краткий ежемесячный отчёт']]],
+mmc:[
+ ['Упрощённый налог','Для малых компаний',['Декларация по упрощённому налогу','Бухучёт в ERP: касса, банк, накладные','Зарплата и единая декларация','Учёт расчётов с учредителем','Годовая финансовая отчётность','Краткий ежемесячный отчёт']],
+ ['Налог на прибыль','Для компаний без НДС',['Декларация по налогу на прибыль и текущие платежи','Полный бухучёт: касса, банк, склад','Зарплата и единая декларация','Декларация по налогу на имущество','Годовая финансовая отчётность','Ежемесячный управленческий отчёт']],
+ ['Плательщик НДС','Для торговых и сервисных компаний',['Ежемесячная декларация по НДС и депозитный счёт НДС','Декларация по налогу на прибыль','Электронные счета-фактуры, учёт закупок, продаж и склада','Зарплата и единая декларация','Годовая финансовая отчётность','Ежемесячный управленческий отчёт']]]},
+en:{fs:[
+ ['Simplified','For sole proprietors without staff',['Preparing and filing the simplified tax return','Documented income records','Checking e-invoices and bank statements','Monitoring the turnover threshold','Tax payment reminders','Short monthly report']],
+ ['Simplified, with staff','For sole proprietors with employees',['Simplified tax return','Payroll calculation','Unified return: income tax, social security, health insurance, unemployment insurance','Electronic registration of employment contracts','Income and expense records','Short monthly report']],
+ ['Income tax','For those paying tax on profit',['Preparing the income tax return','Documented income and expense records','Justifying expenses for tax purposes','Calculating current tax payments','E-invoices and bank statements','Short monthly report']],
+ ['VAT payer','For VAT-registered proprietors',['Monthly VAT return','Checking e-invoices and VAT offsets','Monitoring the VAT deposit account','Income tax return','Purchase and sales records','Short monthly report']]],
+mmc:[
+ ['Simplified tax','For small companies',['Simplified tax return','Bookkeeping in ERP: cash, bank, invoices','Payroll and unified return','Records of settlements with the founder','Annual financial statements','Short monthly report']],
+ ['Profit tax','For companies not registered for VAT',['Profit tax return and current payments','Full bookkeeping: cash, bank, inventory','Payroll and unified return','Property tax return','Annual financial statements','Monthly management report']],
+ ['VAT payer','For trading and service companies',['Monthly VAT return and VAT deposit account','Profit tax return','E-invoices, purchase, sales and inventory records','Payroll and unified return','Annual financial statements','Monthly management report']]]}
+};
+const FM={az:{hi:'Salam, NetBalans!',n:'Ad, soyad',p:'Telefon',e:'E-poçt',t:'Fəaliyyət növü',m:'Məlumat',s:'Müraciət'},
+ru:{hi:'Здравствуйте, NetBalans!',n:'Имя, фамилия',p:'Телефон',e:'Эл. почта',t:'Вид деятельности',m:'Информация',s:'Заявка'},
+en:{hi:'Hello, NetBalans!',n:'Full name',p:'Phone',e:'Email',t:'Business type',m:'Details',s:'Request'}};
+const META={az:'NetBalans: fərdi sahibkarlar və MMC-lər üçün onlayn mühasibat uçotu, vergi bəyannamələri, əməkhaqqı və maliyyə hesabatları. Bakı.',
+ru:'NetBalans: онлайн бухгалтерский учёт, налоговые декларации, зарплата и финансовая отчётность для ИП и ООО. Баку.',
+en:'NetBalans: online bookkeeping, tax returns, payroll and financial statements for sole proprietors and LLCs. Baku.'};
+let LANG='az';
+const LI=()=>LANG==='ru'?0:LANG==='en'?1:-1;
+const tr=k=>{const i=LI();return i<0||!T[k]?k:T[k][i]};
 function draw(){
- for(const k of Object.keys(P)){const g=P[k],el=document.getElementById('plans-'+k);
-  el.innerHTML=g.c.map(x=>`<div class="plan"><h3>${x[0]}</h3><div class="sm">${x[1]}</div><ul>${x[2].map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">Təklif alın</a></div>`).join('');
+ for(const k of Object.keys(P)){const g=P[k],el=document.getElementById('plans-'+k);const c=LANG==='az'?g.c:PL[LANG][k];
+  el.innerHTML=c.map(x=>`<div class="plan"><h3>${x[0]}</h3><div class="sm">${x[1]}</div><ul>${x[2].map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">${tr('Təklif alın')}</a></div>`).join('');
   el.style.gridTemplateColumns=innerWidth>1000?'repeat(4,1fr)':innerWidth>640?'1fr 1fr':'1fr';}
 }
 draw();addEventListener('resize',draw);
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  const via=(e.submitter&&e.submitter.dataset.via)||'wa';
- const lines=[`Ad, soyad: ${v('fn')}`,v('fp')?`Telefon: ${v('fp')}`:'',v('fe')?`E-poçt: ${v('fe')}`:'',`Fəaliyyət növü: ${v('ft')}`,v('fm')?`Məlumat: ${v('fm')}`:''].filter(Boolean);
- const href=via==='mail'?'mailto:netbalans.az@gmail.com?subject='+encodeURIComponent('Müraciət: '+v('fn'))+'&body='+encodeURIComponent('Salam, NetBalans!\n\n'+lines.join('\n')):'https://wa.me/994708468584?text='+encodeURIComponent('Salam, NetBalans!\n'+lines.join('\n'));
+ const F=FM[LANG];const lines=[`${F.n}: ${v('fn')}`,v('fp')?`${F.p}: ${v('fp')}`:'',v('fe')?`${F.e}: ${v('fe')}`:'',`${F.t}: ${v('ft')}`,v('fm')?`${F.m}: ${v('fm')}`:''].filter(Boolean);
+ const href=via==='mail'?'mailto:netbalans.az@gmail.com?subject='+encodeURIComponent(F.s+': '+v('fn'))+'&body='+encodeURIComponent(F.hi+'\n\n'+lines.join('\n')):'https://wa.me/994708468584?text='+encodeURIComponent(F.hi+'\n'+lines.join('\n'));
  const a=document.createElement('a');a.href=href;if(via!=='mail'){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();});
 </script>
 <div class="mbar"><a class="c" href="tel:+994708468584"><svg class="i"><use href="#i-ph"/></svg>Zəng et</a><a class="w" href="https://wa.me/994708468584" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32"><use href="#i-wa"/></svg>WhatsApp</a></div>
@@ -548,6 +738,22 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();co
 /* reveal */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* dil */
+const ORIG=new Map(),T0=document.title,MD=document.querySelector('meta[name=description]');
+function setLang(l){if(!['az','ru','en'].includes(l))l='az';LANG=l;const i=LI();
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.plans,#lang,[data-tk]')?2:1});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){let o=ORIG.get(n);if(o===undefined){o=n.nodeValue;ORIG.set(n,o)}const k=o.trim();if(!k)continue;n.nodeValue=(i<0||!T[k])?o:o.replace(k,T[k][i]);}
+ document.querySelectorAll('[placeholder]').forEach(e=>{if(e.dataset.ph===undefined)e.dataset.ph=e.placeholder;const t=T[e.dataset.ph];e.placeholder=(i<0||!t)?e.dataset.ph:t[i]});
+ document.title=i<0?T0:T[T0][i];if(MD)MD.content=META[l];document.documentElement.lang=l;
+ const SH={cta:{az:'Məsləhət alın',ru:'Консультация',en:'Consultation'}};document.querySelectorAll('[data-tk]').forEach(e=>e.textContent=SH[e.dataset.tk][l]);
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ draw();try{localStorage.setItem('nb-lang',l)}catch(e){}
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let L0=new URLSearchParams(location.search).get('lang');if(!L0){try{L0=localStorage.getItem('nb-lang')}catch(e){}}
+setLang(L0||'az');
 
 </script>
 </body>
