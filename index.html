@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetBalans · Onlayn mühasibat və vergi xidmətləri</title>
+<meta name="description" content="NetBalans: fərdi sahibkarlar və MMC-lər üçün onlayn mühasibat uçotu, vergi bəyannamələri, əməkhaqqı və maliyyə hesabatları. Bakı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1B2D;--navy:#14233A;--green:#12A374;--green-d:#0C7D58;--gold:#C9A25B;--paper:#F7F6F2;--line:#E4E2DC;--line2:rgba(255,255,255,.12);--muted:#5B6474;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green-d);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:28px;height:1px;background:currentColor}
+svg.i{width:16px;height:16px;fill:currentColor;flex:none}
+
+/* top bar */
+.util{background:var(--ink);color:#AAB4C3;font-size:13px}
+.util .wrap{display:flex;align-items:center;gap:26px;height:40px}
+.util a{display:flex;align-items:center;gap:8px}.util a:hover{color:#fff}
+.util .soc{margin-left:auto;display:flex;gap:16px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:76px;gap:36px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;border-radius:6px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;position:relative;letter-spacing:-.5px}
+.mark:after{content:"";position:absolute;left:9px;right:9px;bottom:8px;height:2px;background:var(--green)}
+.brand .nm{font-weight:700;font-size:19px;letter-spacing:-.2px;line-height:1.1}.brand .nm small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+.links{display:flex;gap:30px;margin-left:auto}
+.links a{font-size:14.5px;font-weight:500;color:#3B4556;position:relative;padding:6px 0}
+.links a:hover{color:var(--ink)}.links a:hover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:4px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.15s;font-family:inherit}
+.btn.g{background:var(--green);color:#fff}.btn.g:hover{background:var(--green-d)}
+.btn.line{border-color:rgba(255,255,255,.35);color:#fff}.btn.line:hover{background:#fff;color:var(--ink)}
+.btn.dark{border-color:var(--ink);color:var(--ink)}.btn.dark:hover{background:var(--ink);color:#fff}
+.menu{display:none;margin-left:auto;background:none;border:0;font-size:26px;cursor:pointer}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent 30%,#000 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding-top:96px;padding-bottom:104px}
+.hero .kicker{color:var(--gold)}
+h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.08;letter-spacing:-.02em;margin:22px 0 24px}
+h1 span{color:#7FD6B5}
+.lead{font-size:18px;color:#BCC5D2;max-width:540px;margin:0 0 36px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.statement{border:1px solid var(--line2);background:rgba(255,255,255,.03);padding:34px}
+.statement h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#93A0B4;margin:0 0 22px;font-weight:600}
+.st-row{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line2)}
+.st-row:first-of-type{border-top:0;padding-top:0}
+.st-row b{font-family:var(--serif);font-size:22px;color:var(--gold);font-weight:500;line-height:1.2}
+.st-row strong{display:block;font-weight:600;font-size:16px;margin-bottom:2px}
+.st-row p{margin:0;color:#A7B1C0;font-size:14px}
+
+/* trust strip */
+.strip{border-bottom:1px solid var(--line);background:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .wrap>div{padding:30px 24px;border-left:1px solid var(--line)}
+.strip .wrap>div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:var(--serif);font-size:24px;font-weight:600}
+.strip span{font-size:14px;color:var(--muted)}
+
+section{padding:110px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+h2{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.15;letter-spacing:-.015em;margin:18px 0 0}
+.head p{margin:0;color:var(--muted);font-size:17px;max-width:500px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc article{padding:36px 32px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.2s;background:#fff}
+.svc article:hover{background:var(--paper)}
+.svc .n{font-family:var(--serif);font-size:15px;color:var(--green-d);font-weight:600}
+.svc h3{font-size:20px;margin:18px 0 10px;font-weight:600;letter-spacing:-.01em}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+
+/* who */
+.paper{background:var(--paper)}
+.who{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.who .col{background:#fff;border:1px solid var(--line);padding:36px}
+.who h3{font-family:var(--serif);font-size:26px;font-weight:600;margin:0 0 6px}
+.who .sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+.who ul{list-style:none;margin:0;padding:0}
+.who li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.who li span{color:var(--muted);font-size:14px;text-align:right}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.why div{border-top:2px solid var(--ink);padding-top:22px}
+.why h3{font-size:18px;margin:0 0 10px;font-weight:600}
+.why p{margin:0;color:var(--muted);font-size:15px}
+
+/* pricing */
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:4px;padding:4px;margin-bottom:28px;background:#fff}
+.tabs button{border:0;background:none;padding:10px 22px;border-radius:3px;font:600 14px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}
+.plans{display:grid;gap:0;border:1px solid var(--line);background:#fff}
+.plan{padding:34px 30px;border-left:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.plan:first-child{border-left:0}
+.plan.rec{background:var(--ink);color:#fff}
+.plan.rec .sm,.plan.rec li,.plan.rec .per{color:#B6C0CE}
+.plan .badge{position:absolute;top:0;left:30px;transform:translateY(-50%);background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px}
+.plan h3{font-size:18px;margin:0 0 4px;font-weight:600}
+.plan .sm{font-size:14px;color:var(--muted);min-height:44px}
+.plan .amt{font-family:var(--serif);font-size:46px;font-weight:600;letter-spacing:-.02em;margin:18px 0 0;line-height:1}
+.plan .per{font-size:13px;color:var(--muted);margin-top:6px}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;flex:1}
+.plan li{font-size:14.5px;padding:8px 0 8px 22px;position:relative;color:#3B4556}
+.plan li:before{content:"";position:absolute;left:0;top:15px;width:10px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.plan.rec .btn.dark{border-color:#fff;color:#fff}.plan.rec .btn.dark:hover{background:#fff;color:var(--ink)}
+.pnote{font-size:14px;color:var(--muted);margin:18px 0 0}
+.tbls{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;margin-top:64px}
+.tbls h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px}
+td{padding:14px 18px;border-top:1px solid var(--line)}
+tr:first-child td{border-top:0}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:32px 28px 0 0}
+.step .n{font-family:var(--serif);font-size:48px;color:var(--line);font-weight:600;line-height:1}
+.paper .step .n{color:#D8D4C9}
+.step h3{font-size:18px;margin:16px 0 8px;font-weight:600}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:600;font-size:17px;padding:24px 40px 24px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:6px;top:30px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:.2s}
+details[open] summary:after{transform:rotate(-135deg);top:34px}
+details p{margin:0 0 24px;color:var(--muted);max-width:640px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.contact .kicker{color:var(--gold)}
+.contact h2{color:#fff}
+.contact .lead{margin:20px 0 34px}
+.cl a,.cl div{display:grid;grid-template-columns:40px 1fr;align-items:center;padding:18px 0;border-top:1px solid var(--line2)}
+.cl svg{width:20px;height:20px;fill:var(--green)}
+.cl small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8592A6;margin-bottom:2px}
+.cl a:hover span{color:#7FD6B5}
+form{background:#fff;color:var(--ink);padding:40px}
+form h3{font-family:var(--serif);font-size:26px;margin:0 0 6px;font-weight:600}
+form>p{color:var(--muted);margin:0 0 26px;font-size:15px}
+form label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#3B4556}
+form input,form select,form textarea{width:100%;border:1px solid #D6D3CB;border-radius:3px;padding:13px 14px;font:15px Inter,sans-serif;margin-bottom:18px;color:var(--ink);background:#fff}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(18,163,116,.15)}
+form textarea{height:96px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{width:100%}
+.fnote{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+footer{background:#0A1422;color:#8D99AC;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding:64px 0 44px}
+footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0}footer li{padding:5px 0}
+footer a:hover{color:#fff}
+footer .brand .nm{color:#fff}footer .brand .mark{background:#fff;color:var(--ink)}
+footer .about{margin:18px 0 0;max-width:300px}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:38px;height:38px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;border-radius:4px}
+.socials a:hover{background:#fff;color:var(--ink)}
+.socials svg{width:17px;height:17px;fill:currentColor}
+.copy{border-top:1px solid var(--line2);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+
+.wa{position:fixed;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:30}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+@media(max-width:1000px){
+ .hero .wrap,.contact .wrap,.head,.faq,.tbls{grid-template-columns:1fr;gap:40px}
+ .svc{grid-template-columns:1fr 1fr}.why,.steps{grid-template-columns:1fr 1fr;gap:32px}
+ .strip .wrap{grid-template-columns:1fr 1fr}.strip .wrap>div:nth-child(3){border-left:0;padding-left:0}
+ .fgrid{grid-template-columns:1fr 1fr}
+ h1{font-size:44px}h2{font-size:34px}
+ .links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:4px;padding:16px 28px 22px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}.menu{display:block}.nav>.btn{display:none}
+ .util .hide-m{display:none}
+}
+@media(max-width:640px){
+ .wrap{padding:0 20px}section{padding:72px 0}
+ .svc,.why,.steps,.who,.fgrid,.frow{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:1fr 1fr}.strip .wrap>div{padding:22px 14px}.strip b{font-size:20px}
+ .hero .wrap{padding-top:64px;padding-bottom:72px}h1{font-size:36px}h2{font-size:30px}
+ .statement,form,.who .col{padding:26px}
+ .plan{border-left:0;border-top:1px solid var(--line)}.plan:first-child{border-top:0}
+ .util .wrap{gap:16px}
+}
+
+/* v3 additions */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.offer{background:linear-gradient(90deg,#0C7D58,#12A374);color:#fff;font-size:14px}
+.offer .wrap{display:flex;align-items:center;justify-content:center;gap:14px;height:44px;text-align:center}
+.offer b{font-weight:700}.offer a{border-bottom:1px solid rgba(255,255,255,.6);font-weight:600}
+.calc{background:#fff;color:var(--ink);padding:34px;box-shadow:0 40px 80px rgba(0,0,0,.35);position:relative}
+.calc:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.calc h3{font-family:var(--serif);font-size:24px;margin:0 0 4px;font-weight:600}
+.calc .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.calc label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6B7485;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{border:1px solid #D9D6CE;background:#fff;padding:9px 14px;border-radius:3px;font:500 14px Inter,sans-serif;color:#3B4556;cursor:pointer;transition:.15s}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.calc select{width:100%;border:1px solid #D9D6CE;border-radius:3px;padding:12px 14px;font:15px Inter,sans-serif;margin-bottom:18px;background:#fff;color:var(--ink)}
+.res{background:var(--paper);border:1px solid var(--line);padding:20px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.res small{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.res .big{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.res .big s{font-size:20px;color:#9AA2AF;margin-left:8px;font-weight:500}
+.res .new{text-align:right;font-size:13px;color:var(--green-d);font-weight:600;max-width:150px}
+.calc .btn{width:100%}
+.calc .fine{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}
+.pillars{background:#0B1625;color:#fff;border-top:1px solid var(--line2)}
+.pillars .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.pillars .wrap>div{padding:30px 26px;border-left:1px solid var(--line2);display:flex;gap:16px}
+.pillars .wrap>div:first-child{border-left:0;padding-left:0}
+.pillars b{font-family:var(--serif);color:var(--gold);font-size:20px;font-weight:500}
+.pillars strong{display:block;font-size:15px}.pillars p{margin:2px 0 0;font-size:13.5px;color:#9AA6B8}
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.pain>div{padding:44px}
+.pain .bad{background:#fff}.pain .good{background:var(--ink);color:#fff}
+.pain h3{font-family:var(--serif);font-size:26px;margin:0 0 24px;font-weight:600}
+.pain ul{list-style:none;margin:0;padding:0}
+.pain li{padding:14px 0 14px 34px;position:relative;border-top:1px solid var(--line);font-size:15.5px}
+.pain .good li{border-color:var(--line2);color:#D3DAE4}
+.pain li:before{position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.pain .bad li:before{content:"✕";background:#FBEAEA;color:#B53A3A}
+.pain .good li:before{content:"✓";background:rgba(18,163,116,.2);color:#7FD6B5}
+.pain li small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.pain .good li small{color:#93A0B4}
+.cta-band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.cta-band:before{content:"";position:absolute;right:-120px;top:-160px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(18,163,116,.35),transparent 65%)}
+.cta-band .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:32px;padding-top:64px;padding-bottom:64px;flex-wrap:wrap}
+.cta-band h2{color:#fff;margin:0;font-size:36px;max-width:640px}
+.cta-band p{color:#B6C0CE;margin:12px 0 0}
+.plan .was{font-size:13px;color:var(--green-d);font-weight:600;margin-top:8px}
+.plan.rec .was{color:#7FD6B5}
+.mbar{display:none}
+.exit{position:fixed;inset:0;background:rgba(11,22,37,.6);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+.exit.on{display:flex}
+.exit .box{background:#fff;max-width:520px;width:100%;padding:44px;position:relative;animation:pop .25s ease}
+.exit .box:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold))}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.exit h3{font-family:var(--serif);font-size:30px;margin:10px 0 10px;font-weight:600;line-height:1.15}
+.exit p{color:var(--muted);margin:0 0 24px}
+.exit .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:26px;cursor:pointer;color:#8A93A3}
+.exit .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:1000px){.pillars .wrap{grid-template-columns:1fr 1fr}.pillars .wrap>div:nth-child(3){border-left:0;padding-left:0}.pain{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .offer .wrap{height:auto;padding:10px 20px;font-size:13px}
+ .calc{padding:24px}.res .big{font-size:36px}
+ .pillars .wrap{grid-template-columns:1fr}.pillars .wrap>div{border-left:0;padding:20px 0;border-top:1px solid var(--line2)}
+ .pain>div{padding:28px}.cta-band h2{font-size:28px}
+ .wa{display:none}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:4px;font-weight:600;font-size:15px}
+ .mbar .c{border:1px solid var(--ink)}.mbar .w{background:#25D366;color:#fff}
+ body{padding-bottom:70px}
+ .exit .box{padding:30px}.exit .row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></symbol>
+ <symbol id="i-in" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.8-.4z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+</svg>
+
+<div class="offer"><div class="wrap"><span>Yeni müştərilərə <b>ilk 3 ay ~10% endirim</b> və <b>pulsuz ilkin məsləhət</b></span><a href="#elaqe">Müraciət edin →</a></div></div>
+<div class="util"><div class="wrap">
+ <a href="tel:+994708468584"><svg class="i"><use href="#i-ph"/></svg>+994 70 846 85 84</a>
+ <a class="hide-m" href="mailto:netbalans.az@gmail.com"><svg class="i"><use href="#i-mail"/></svg>netbalans.az@gmail.com</a>
+ 
+ <div class="soc">
+  <a href="https://www.linkedin.com/company/netbalans/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-in"/></svg></a>
+  <a href="https://www.instagram.com/netbalans.az/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-ig"/></svg></a>
+  <a href="https://wa.me/994708468584" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
+ </div>
+</div></div>
+
+<header><div class="wrap nav">
+ <a class="brand" href="#"><span class="mark">nb</span><span class="nm">NetBalans<small>Mühasibat və vergi</small></span></a>
+ <nav class="links" id="links">
+  <a href="#xidmetler">Xidmətlər</a><a href="#musteriler">Müştərilər</a><a href="#qiymetler">Qiymətlər</a><a href="#proses">Proses</a><a href="#suallar">Suallar</a><a href="#elaqe">Əlaqə</a>
+ </nav>
+ <a class="btn g" href="#elaqe">Məsləhət alın</a>
+ <button class="menu" aria-label="Menyu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <div class="kicker">Onlayn mühasibat xidmətləri · Bakı</div>
+  <h1>Uçotunuz qaydasında, vergiləriniz <span>vaxtında</span>.</h1>
+  <p class="lead">NetBalans fərdi sahibkarlar və MMC-lər üçün mühasibat uçotunu, vergi bəyannamələrini və əməkhaqqını tam şəkildə üzərinə götürür. Siz biznesinizlə məşğul olun, rəqəmlər bizim məsuliyyətimizdədir.</p>
+  <div class="cta"><a class="btn g" href="#elaqe">Pulsuz ilkin məsləhət</a><a class="btn line" href="#qiymetler">Bütün paketlər</a></div>
+ </div>
+ <div class="calc" id="kalk">
+  <h3>Aylıq qiymətinizi hesablayın</h3><p class="sub">2 sual, 10 saniyə. Öhdəlik yoxdur.</p>
+  <label>Vergi ödəyicisinin növü</label>
+  <div class="chips" id="cType"></div>
+  <label for="cReg">Vergi rejimi</label>
+  <select id="cReg"></select>
+  <div id="empWrap"><label>İşçi sayı</label><div class="chips" id="cEmp"></div></div>
+  <div class="res"><div><small id="rLbl">Aylıq xidmət haqqı</small><div class="big" id="rBig">—</div></div><div class="new" id="rNew"></div></div>
+  <a class="btn g" id="rBtn" href="#elaqe" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32" style="width:18px;height:18px"><use href="#i-wa"/></svg>Bu qiymətə müraciət et</a>
+  <p class="fine">Başlanğıc qiymətdir: ayda 30-a qədər əməliyyat üçün. Yekun qiymət müqavilədə təsdiqlənir.</p>
+ </div>
+</div></div>
+
+<div class="pillars"><div class="wrap">
+ <div><b>01</b><div><strong>Rəsmi müqavilə</strong><p>Hüquq və öhdəliklər müqavilə ilə tənzimlənir</p></div></div>
+ <div><b>02</b><div><strong>Tam məxfilik</strong><p>Məlumatlarınız üçüncü şəxslərə ötürülmür</p></div></div>
+ <div><b>03</b><div><strong>Vaxtında təqdim</strong><p>Bütün bəyannamələr qanuni müddətdə</p></div></div>
+ <div><b>04</b><div><strong>1 iş günü</strong><p>Hər sorğuya cavab müddəti</p></div></div>
+</div></div>
+
+<section class="paper" id="niye"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Tanış gəlir?</div><h2>Mühasibatı sonraya saxlamaq baha başa gəlir</h2></div><p>Kiçik biznesdə vergi problemlərinin çoxu böyük qərarlardan yox, unudulan son tarixlərdən və nizamsız sənədlərdən yaranır.</p></div>
+ <div class="pain reveal">
+  <div class="bad"><h3>Mühasibsiz</h3><ul>
+   <li>Bəyannamə gecikir<small>Hər gecikdirilmiş bəyannamə üçün 40 ₼ maliyyə sanksiyası</small></li>
+   <li>Vergi vaxtında ödənilmir<small>Hər gecikmiş gün üçün borcun 0,1%-i qədər faiz</small></li>
+   <li>Sənədlər dağınıq qalır<small>Yoxlama zamanı əsaslandırmaq çətinləşir</small></li>
+   <li>Vaxtınız rəqəmlərə gedir<small>Biznesi böyütmək əvəzinə qaimə və hesabat</small></li></ul></div>
+  <div class="good"><h3>NetBalans ilə</h3><ul>
+   <li>Son tarixlərə biz nəzarət edirik<small>Bəyannamələr qanuni müddətdə təqdim olunur</small></li>
+   <li>Vergi təqvimi əvvəlcədən bilinir<small>Nə vaxt, nə qədər ödəyəcəyinizi öncədən deyirik</small></li>
+   <li>Rəqəmsal arxiv<small>Sənədlər qanunla tələb olunan 5 il saxlanılır</small></li>
+   <li>Siz biznesinizlə məşğul olursunuz<small>Ayda bir dəfə qısa hesabat alırsınız</small></li></ul></div>
+ </div>
+</div></section>
+
+<section id="xidmetler"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Xidmətlər</div><h2>Mühasibatlığın bütün dövrü bir mərkəzdə</h2></div><p>Qeydiyyatdan illik maliyyə hesabatına qədər biznesinizin uçot və vergi işlərini sistemli şəkildə aparırıq.</p></div>
+ <div class="svc reveal">
+  <article><span class="n">01</span><h3>Vergi bəyannamələri</h3><p>Sadələşdirilmiş vergi, ƏDV, mənfəət və gəlir vergisi bəyannamələrinin hazırlanması və elektron təqdimi.</p></article>
+  <article><span class="n">02</span><h3>Mühasibat uçotu</h3><p>Qaimələrin, kassa və bank əməliyyatlarının, anbar hərəkətinin ERP sistemində aparılması.</p></article>
+  <article><span class="n">03</span><h3>Əməkhaqqı və kadr uçotu</h3><p>Əməkhaqqının hesablanması, DSMF və icbari sığorta haqları, vahid bəyannamə, əmək müqavilələri.</p></article>
+  <article><span class="n">04</span><h3>Dövlət qeydiyyatı</h3><p>Fərdi sahibkar kimi VÖEN alınması, MMC-nin qeydiyyatı və uçotun ilkin qurulması.</p></article>
+  <article><span class="n">05</span><h3>Maliyyə hesabatları</h3><p>İllik maliyyə hesabatlarının hazırlanması və rəhbərlik üçün aylıq idarəetmə hesabatı.</p></article>
+  <article><span class="n">06</span><h3>Uçotun bərpası və yoxlamalar</h3><p>Keçmiş dövrlər üzrə uçotun bərpası və vergi yoxlamaları zamanı peşəkar dəstək.</p></article>
+ </div>
+</div></section>
+
+<section id="musteriler" class="paper"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Müştərilər</div><h2>Hər vergi rejimi üçün ayrıca yanaşma</h2></div><p>İş həcmi vergi ödəyicisinin növündən asılıdır. Ona görə xidmət paketləri hər kateqoriya üçün ayrıca hazırlanıb.</p></div>
+ <div class="who reveal">
+  <div class="col"><h3>Fərdi sahibkarlar</h3><p class="sub">Onlayn satıcılar, xidmət göstərənlər, kiçik ticarət</p>
+   <ul><li>Sadələşdirilmiş vergi<span>işçili və işçisiz</span></li><li>Gəlir vergisi<span>mənfəətdən vergi</span></li><li>ƏDV ödəyicisi<span>ƏDV qeydiyyatında</span></li><li>Sabit məbləğdə vergi<span>illik və ya aylıq</span></li></ul></div>
+  <div class="col"><h3>Məhdud məsuliyyətli cəmiyyətlər</h3><p class="sub">Ticarət, xidmət və istehsal şirkətləri</p>
+   <ul><li>Sadələşdirilmiş vergi<span>kiçik şirkətlər</span></li><li>Mənfəət vergisi<span>ƏDV-siz şirkətlər</span></li><li>ƏDV ödəyicisi<span>topdan və pərakəndə satış</span></li><li>Anbar uçotu<span>mal hərəkəti olan şirkətlər</span></li></ul></div>
+ </div>
+</div></section>
+
+<section class="cta-band"><div class="wrap">
+ <div><h2 class="serif">Uçotunuzu bu gün qaydaya salaq</h2><p>İlkin məsləhət pulsuzdur. Vəziyyətinizi dinləyir, sizə uyğun paketi təklif edirik.</p></div>
+ <div class="cta"><a class="btn g" href="https://wa.me/994708468584?text=Salam%2C%20NetBalans!%20Pulsuz%20m%C9%99sl%C9%99h%C9%99t%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32" style="width:18px;height:18px"><use href="#i-wa"/></svg>WhatsApp-a yazın</a><a class="btn line" href="tel:+994708468584">+994 70 846 85 84</a></div>
+</div></section>
+
+<section id="qiymetler" class="paper"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Qiymətlər</div><h2>Xidmət paketləri</h2></div><p>Müqavilə 1 il müddətinə bağlanır, ödəniş aylıqdır. Yekun qiymət işçi sayı və əməliyyat həcminə görə müəyyən edilir.</p></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="plans" id="plans"></div>
+ <p class="pnote">Göstərilən qiymətlər 0–5 işçi və ayda 30-a qədər əməliyyat üçün başlanğıc qiymətdir. Yeni müştərilər üçün ilk 3 ay təxminən 10% endirim tətbiq olunur. 50-dən çox işçisi olan şirkətlər üçün qiymət razılaşma əsasında müəyyən edilir.</p>
+ <div class="tbls reveal">
+  <div><h3>Xüsusi rejimlər</h3><table>
+   <tr><td>Fərdi sahibkar, sabit məbləğdə vergi</td><td>20 ₼/ay · 150 ₼/il</td></tr>
+   <tr><td>Fiziki şəxs, illik gəlir bəyannaməsi</td><td>50 ₼/il</td></tr></table></div>
+  <div><h3>Birdəfəlik xidmətlər</h3><table>
+   <tr><td>VÖEN alınması</td><td>25 ₼</td></tr><tr><td>MMC-nin dövlət qeydiyyatı</td><td>135 ₼</td></tr><tr><td>Uçotun qurulması</td><td>135 ₼</td></tr><tr><td>Uçotun bərpası (1 ay üçün)</td><td>55 ₼</td></tr><tr><td>Bəyannamənin hazırlanması</td><td>35 ₼</td></tr><tr><td>İllik maliyyə hesabatı</td><td>90 ₼</td></tr><tr><td>Fəaliyyətin dayandırılması</td><td>55 ₼</td></tr><tr><td>Məsləhət (1 saat)</td><td>25 ₼</td></tr><tr><td>Vergi yoxlamasında dəstək</td><td>225 ₼</td></tr></table></div>
+ </div>
+</div></section>
+
+<section id="proses"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Proses</div><h2>Əməkdaşlıq necə başlayır</h2></div><p>İlk müraciətdən aylıq xidmətə keçid adətən bir neçə gün çəkir.</p></div>
+ <div class="steps reveal">
+  <div class="step"><div class="n">01</div><h3>İlkin məsləhət</h3><p>Biznesinizi, vergi rejiminizi və mövcud vəziyyəti öyrənirik. Pulsuzdur.</p></div>
+  <div class="step"><div class="n">02</div><h3>Kommersiya təklifi</h3><p>Sizə uyğun paket və qiyməti yazılı təklif şəklində təqdim edirik.</p></div>
+  <div class="step"><div class="n">03</div><h3>Müqavilə</h3><p>1 illik xidmət müqaviləsi bağlanır, sənədlərin təhvil qaydası razılaşdırılır.</p></div>
+  <div class="step"><div class="n">04</div><h3>Aylıq xidmət</h3><p>Sənədləri onlayn göndərirsiniz, uçot və bəyannamələr bizim tərəfimizdən aparılır.</p></div>
+ </div>
+</div></section>
+
+<section id="suallar" class="paper"><div class="wrap faq">
+ <div><div class="kicker">Suallar</div><h2>Tez-tez verilən suallar</h2><p style="color:var(--muted);margin-top:18px">Cavabını tapmadığınız sual varsa, bizə yazın.</p></div>
+ <div>
+  <details><summary>Ofisə gəlməliyəm?</summary><p>Xeyr. Xidmət tam onlayn göstərilir: sənədləri WhatsApp və ya e-poçt ilə göndərirsiniz, bəyannamələr elektron qaydada təqdim olunur.</p></details>
+  <details><summary>Instagram-dan satış edirəm. VÖEN almalıyam?</summary><p>Satış davamlıdırsa, bu sahibkarlıq fəaliyyəti sayılır və VÖEN alınmalıdır. Əksər hallarda sadələşdirilmiş vergi tətbiq olunur. Qeydiyyat prosesini biz həyata keçiririk.</p></details>
+  <details><summary>Bəyannamə gecikdirilərsə nə baş verir?</summary><p>Gecikdirilmiş bəyannamə üçün maliyyə sanksiyası, vaxtında ödənilməyən vergi üçün isə hər gün faiz hesablanır. Bizimlə əməkdaşlıqda son tarixlərə nəzarət bizim öhdəliyimizdir.</p></details>
+  <details><summary>Əvvəlki dövrlərdə uçot aparılmayıb. Nə etmək olar?</summary><p>Uçotun bərpası xidməti ilə keçmiş dövrləri qaydaya salır, daha sonra aylıq xidmətə keçirik.</p></details>
+  <details><summary>Məlumatlarımın məxfiliyi necə təmin olunur?</summary><p>Məxfilik öhdəliyi müqavilədə ayrıca bənd kimi qeyd olunur. Tərəflərin hüquq və öhdəlikləri bağlanan müqavilə əsasında tənzimlənir.</p></details>
+ </div>
+</div></section>
+
+<section id="elaqe" class="contact"><div class="wrap">
+ <div>
+  <div class="kicker">Əlaqə</div><h2>İlkin məsləhət pulsuzdur</h2>
+  <p class="lead">Vergi rejiminizi və sizə uyğun xidmət paketini birlikdə müəyyən edək. Sorğulara 1 iş günü ərzində cavab veririk.</p>
+  <div class="cl">
+   <a href="tel:+994708468584"><svg><use href="#i-ph"/></svg><span><small>Telefon və WhatsApp</small>+994 70 846 85 84</span></a>
+   <a href="mailto:netbalans.az@gmail.com"><svg><use href="#i-mail"/></svg><span><small>E-poçt</small>netbalans.az@gmail.com</span></a>
+   <a href="https://www.linkedin.com/company/netbalans/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg><span><small>LinkedIn</small>linkedin.com/company/netbalans</span></a>
+   <a href="https://www.instagram.com/netbalans.az/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span><small>Instagram</small>@netbalans.az</span></a>
+   <div><svg><use href="#i-pin"/></svg><span><small>Ünvan</small>Bakı, Azərbaycan · onlayn xidmət</span></div>
+  </div>
+ </div>
+ <form id="f">
+  <h3>Müraciət forması</h3><p>Məlumatları doldurun, sizinlə əlaqə saxlayaq.</p>
+  <div class="frow"><div><label for="fn">Ad, soyad</label><input id="fn" required></div><div><label for="fp">Telefon</label><input id="fp" placeholder="+994"></div></div>
+  <label for="ft">Fəaliyyət növü</label>
+  <select id="ft"><option>Fərdi sahibkar</option><option>MMC</option><option>Fiziki şəxs</option><option>Hələ qeydiyyatda deyiləm</option></select>
+  <label for="fm">Qısa məlumat</label><textarea id="fm" placeholder="Məsələn: onlayn satış, 2 işçi, sadələşdirilmiş vergi"></textarea>
+  <button class="btn g" type="submit"><svg class="i" viewBox="0 0 32 32" style="width:18px;height:18px"><use href="#i-wa"/></svg>WhatsApp ilə göndər</button>
+  <div class="fnote">Mesaj WhatsApp-da hazır şəkildə açılacaq.</div>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><a class="brand" href="#"><span class="mark">nb</span><span class="nm">NetBalans<small style="color:#8D99AC">Mühasibat və vergi</small></span></a>
+   <p class="about">Fərdi sahibkarlar və MMC-lər üçün onlayn mühasibat uçotu və vergi xidmətləri.</p>
+   <div class="socials">
+    <a href="https://www.linkedin.com/company/netbalans/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+    <a href="https://www.instagram.com/netbalans.az/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+    <a href="https://wa.me/994708468584" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
+   </div></div>
+  <div><h4>Xidmətlər</h4><ul><li><a href="#xidmetler">Vergi bəyannamələri</a></li><li><a href="#xidmetler">Mühasibat uçotu</a></li><li><a href="#xidmetler">Əməkhaqqı</a></li><li><a href="#xidmetler">Dövlət qeydiyyatı</a></li></ul></div>
+  <div><h4>Şirkət</h4><ul><li><a href="#qiymetler">Qiymətlər</a></li><li><a href="#proses">Proses</a></li><li><a href="#suallar">Suallar</a></li><li><a href="#elaqe">Əlaqə</a></li></ul></div>
+  <div><h4>Əlaqə</h4><ul><li><a href="tel:+994708468584">+994 70 846 85 84</a></li><li><a href="mailto:netbalans.az@gmail.com">netbalans.az@gmail.com</a></li><li>Bakı, Azərbaycan</li></ul></div>
+ </div>
+ <div class="copy"><span>© 2026 NetBalans. Bütün hüquqlar qorunur.</span><span>Onlayn mühasibat və vergi xidmətləri</span></div>
+</div></footer>
+
+<a class="wa" href="https://wa.me/994708468584" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
+
+<script>
+const P={
+ fs:{t:'Fərdi sahibkar',c:[['Sadələşdirilmiş','İşçisiz sahibkarlar üçün',45],['Sadələşdirilmiş, işçili','İşçisi olan sahibkarlar üçün',65],['Gəlir vergisi','Mənfəətdən vergi ödəyənlər',110],['ƏDV ödəyicisi','ƏDV qeydiyyatında olanlar',170]],rec:1},
+ mmc:{t:'MMC',c:[['Sadələşdirilmiş vergi','Kiçik şirkətlər üçün',90],['Mənfəət vergisi','ƏDV ödəyicisi olmayan şirkətlər',120],['ƏDV ödəyicisi','Ticarət və xidmət şirkətləri',190]],rec:1}
+};
+const FEAT=['Vergi bəyannamələrinin təqdimi','Qaimələr, kassa və bank uçotu','Son tarixlərə nəzarət','Aylıq qısa hesabat','1 iş günü ərzində cavab'];
+let cur='fs';const nc=v=>Math.round(v*0.9/5)*5;
+function draw(){
+ document.getElementById('tabs').innerHTML=Object.keys(P).map(k=>`<button class="${k===cur?'on':''}" onclick="cur='${k}';draw()">${P[k].t}</button>`).join('');
+ const g=P[cur],el=document.getElementById('plans');
+ el.innerHTML=g.c.map((x,i)=>`<div class="plan${i===g.rec?' rec':''}">${i===g.rec?'<span class="badge">Tövsiyə edilən</span>':''}<h3>${x[0]}</h3><div class="sm">${x[1]}</div><div class="amt">${x[2]} ₼</div><div class="per">aylıq, başlanğıc qiymət</div><div class="was">İlk 3 ay: ${nc(x[2])} ₼</div><ul>${FEAT.map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">Müraciət et</a></div>`).join('');
+ el.style.gridTemplateColumns=innerWidth>1000?`repeat(${g.c.length},1fr)`:innerWidth>640?'1fr 1fr':'1fr';
+}
+draw();addEventListener('resize',draw);
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+ const t=`Salam, NetBalans! Mən ${v('fn')}${v('fp')?' ('+v('fp')+')':''}. Fəaliyyət növü: ${v('ft')}. ${v('fm')}`;
+ const a=document.createElement('a');a.href='https://wa.me/994708468584?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();});
+</script>
+<div class="mbar"><a class="c" href="tel:+994708468584"><svg class="i"><use href="#i-ph"/></svg>Zəng et</a><a class="w" href="https://wa.me/994708468584" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32"><use href="#i-wa"/></svg>WhatsApp</a></div>
+<div class="exit" id="exit" role="dialog" aria-modal="true"><div class="box">
+ <button class="x" aria-label="Bağla" onclick="closeExit()">×</button>
+ <div class="kicker">Getməzdən əvvəl</div>
+ <h3>Vergi rejiminiz düzgündürmü? Pulsuz yoxlayaq.</h3>
+ <p>Biznesinizi qısa təsvir edin, sizə uyğun vergi rejimini və aylıq qiyməti 1 iş günü ərzində bildirək. Heç bir öhdəlik yoxdur.</p>
+ <div class="row2"><a class="btn g" href="https://wa.me/994708468584?text=Salam%2C%20NetBalans!%20Pulsuz%20m%C9%99sl%C9%99h%C9%99t%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener" onclick="closeExit()">WhatsApp-a yazın</a><a class="btn dark" href="#kalk" onclick="closeExit()">Qiyməti hesablayın</a></div>
+</div></div>
+
+<script>
+/* kalkulyator */
+const CT={fs:{t:'Fərdi sahibkar',r:[['fs1','Sadələşdirilmiş vergi',45,'emp'],['fs3','Gəlir vergisi',110,'emp'],['fs4','ƏDV ödəyicisi',170,'emp'],['fs5','Sabit məbləğdə vergi',20,'none']]},
+ mmc:{t:'MMC',r:[['m1','Sadələşdirilmiş vergi',90,'emp'],['m2','Mənfəət vergisi',120,'emp'],['m3','ƏDV ödəyicisi',190,'emp']]}};
+const EMP=[['İşçisiz',0],['1–5',0],['6–10',40],['11–20',100],['21–50',220],['50+',null]];
+let ct='fs',ce=0;
+function chips(id,items,on,fn){const el=document.getElementById(id);el.innerHTML=items.map((x,i)=>`<button type="button" class="${i===on?'on':''}">${x}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>fn(i))}
+function kalk(){
+ chips('cType',Object.values(CT).map(x=>x.t),Object.keys(CT).indexOf(ct),i=>{ct=Object.keys(CT)[i];document.getElementById('cReg').innerHTML='';kalk()});
+ const sel=document.getElementById('cReg');if(!sel.options.length)sel.innerHTML=CT[ct].r.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('');
+ const r=CT[ct].r.find(x=>x[0]===sel.value)||CT[ct].r[0];
+ const showEmp=r[3]==='emp';document.getElementById('empWrap').style.display=showEmp?'':'none';
+ chips('cEmp',EMP.map(e=>e[0]),ce,i=>{ce=i;kalk()});
+ let base=r[2];if(r[0]==='fs1'&&ce>0)base=65;
+ const add=showEmp?EMP[ce][1]:0;const big=document.getElementById('rBig'),nw=document.getElementById('rNew'),lbl=document.getElementById('rLbl');
+ let msg;
+ if(add===null){big.innerHTML='Razılaşma';nw.textContent='50-dən çox işçi üçün fərdi təklif';lbl.textContent='Qiymət';msg=`${CT[ct].t}, ${r[1]}, 50-dən çox işçi. Fərdi təklif almaq istəyirəm.`}
+ else{const full=base+add,n=r[0]==='fs5'?full:Math.round(full*0.9/5)*5;lbl.textContent='Aylıq xidmət haqqı, başlayaraq';
+  if(r[0]==='fs5'){big.innerHTML=`${full} ₼`;nw.textContent='və ya illik 150 ₼'}else{big.innerHTML=`${n} ₼<s>${full} ₼</s>`;nw.textContent='ilk 3 ay, sonra '+full+' ₼'}
+  msg=`${CT[ct].t}, ${r[1]}${showEmp?', işçi sayı: '+EMP[ce][0]:''}. Kalkulyatorda ${r[0]==='fs5'?full:n} ₼ göstərdi, ətraflı məlumat almaq istəyirəm.`}
+ document.getElementById('rBtn').href='https://wa.me/994708468584?text='+encodeURIComponent('Salam, NetBalans! '+msg);
+}
+document.getElementById('cReg').addEventListener('change',kalk);kalk();
+/* reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+/* çıxış pəncərəsi: bir dəfə, 10 saniyədən sonra */
+let exitShown=false;try{exitShown=sessionStorage.getItem('nbExit')==='1'}catch(e){}
+const t0=Date.now();
+document.addEventListener('mouseout',e=>{if(exitShown||e.relatedTarget||e.clientY>10||Date.now()-t0<10000)return;exitShown=true;try{sessionStorage.setItem('nbExit','1')}catch(e){}document.getElementById('exit').classList.add('on')});
+function closeExit(){document.getElementById('exit').classList.remove('on')}
+document.getElementById('exit').addEventListener('click',e=>{if(e.target.id==='exit')closeExit()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeExit()});
+</script>
+</body>
+</html>
