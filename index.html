@@ -354,6 +354,17 @@ form .sendrow .btn{width:100%}
 .nav>.btn{white-space:nowrap}.brand .nm small{white-space:nowrap}
 @media(max-width:1180px){.nav{gap:26px}.links{gap:22px}}
 @media(max-width:1000px){.lang{margin-left:auto}.nav{gap:14px}.menu{margin-left:0}}
+
+/* v10 kataloq */
+.cat{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.citem{background:#fff;border:1px solid #D9DEE5;border-radius:14px;padding:26px 26px 24px;display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;box-shadow:0 4px 14px rgba(14,26,43,.05)}
+.citem .cn{width:52px;height:52px;border-radius:12px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;position:relative}
+.citem .cn:after{content:"";position:absolute;left:14px;right:14px;bottom:10px;height:2px;background:var(--green)}
+.citem h3{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+.citem .cs{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d);margin:4px 0 8px}
+.citem p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.citem a{font-size:14px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--green);padding-bottom:1px}
+@media(max-width:800px){.cat{grid-template-columns:1fr}.citem{padding:22px;grid-template-columns:44px 1fr;gap:14px}.citem .cn{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -382,7 +393,7 @@ form .sendrow .btn{width:100%}
 <header><div class="wrap nav">
  <a class="brand" href="#"><span class="mark">nb</span><span class="nm">NetBalans<small>Mühasibat və vergi</small></span></a>
  <nav class="links" id="links">
-  <a href="#xidmetler">Xidmətlər</a><a href="#musteriler">Müştərilər</a><a href="#paketler">Paketlər</a><a href="#proses">Proses</a><a href="#suallar">Suallar</a><a href="#elaqe">Əlaqə</a>
+  <a href="#xidmetler">Xidmətlər</a><a href="#musteriler">Müştərilər</a><a href="#paketler">Paketlər</a><a href="#kataloq">Kataloq</a><a href="#proses">Proses</a><a href="#suallar">Suallar</a><a href="#elaqe">Əlaqə</a>
  </nav>
  <div class="lang" id="lang" role="group" aria-label="Dil / Язык / Language"><button type="button" data-l="az">AZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
  <a class="btn g" href="#elaqe" data-tk="cta">Məsləhət alın</a>
@@ -463,6 +474,11 @@ form .sendrow .btn{width:100%}
  </div>
 </div></section>
 
+<section id="kataloq"><div class="wrap">
+ <div class="head reveal"><div><div class="kicker">Kataloq</div><h2>Xidmətlər kataloqu</h2></div><p>Hər xidmət üçün qiymət işin həcminə görə fərdi təkliflə müəyyən edilir. Sizə lazım olanı seçin, qısa müddətdə təklif göndərək.</p></div>
+ <div class="cat reveal" id="cat"></div>
+</div></section>
+
 <section id="proses"><div class="wrap">
  <div class="head reveal"><div><div class="kicker">Proses</div><h2>Əməkdaşlıq necə başlayır</h2></div><p>İlk müraciətdən aylıq xidmətə keçid adətən bir neçə gün çəkir.</p></div>
  <div class="steps reveal">
@@ -518,7 +534,7 @@ form .sendrow .btn{width:100%}
     <a href="https://wa.me/994708468584" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><use href="#i-wa"/></svg></a>
    </div></div>
   <div><h4>Xidmətlər</h4><ul><li><a href="#xidmetler">Vergi bəyannamələri</a></li><li><a href="#xidmetler">Mühasibat uçotu</a></li><li><a href="#xidmetler">Əməkhaqqı</a></li><li><a href="#xidmetler">Dövlət qeydiyyatı</a></li></ul></div>
-  <div><h4>Şirkət</h4><ul><li><a href="#paketler">Paketlər</a></li><li><a href="#proses">Proses</a></li><li><a href="#suallar">Suallar</a></li><li><a href="#elaqe">Əlaqə</a></li></ul></div>
+  <div><h4>Şirkət</h4><ul><li><a href="#paketler">Paketlər</a></li><li><a href="#kataloq">Kataloq</a></li><li><a href="#proses">Proses</a></li><li><a href="#suallar">Suallar</a></li><li><a href="#elaqe">Əlaqə</a></li></ul></div>
   <div><h4>Əlaqə</h4><ul><li><a href="tel:+994708468584">+994 70 846 85 84</a></li><li><a href="mailto:netbalans.az@gmail.com">netbalans.az@gmail.com</a></li><li>Bakı, Azərbaycan</li></ul></div>
  </div>
  <div class="copy"><span>© 2026 NetBalans. Bütün hüquqlar qorunur.</span><span>Onlayn mühasibat və vergi xidmətləri</span></div>
@@ -687,6 +703,9 @@ const T={
 "© 2026 NetBalans. Bütün hüquqlar qorunur.":["© 2026 NetBalans. Все права защищены.","© 2026 NetBalans. All rights reserved."],
 "Onlayn mühasibat və vergi xidmətləri":["Онлайн бухгалтерские и налоговые услуги","Online accounting and tax services"],
 "Zəng et":["Позвонить","Call"],
+"Kataloq":["Каталог","Catalog"],
+"Xidmətlər kataloqu":["Каталог услуг","Service catalog"],
+"Hər xidmət üçün qiymət işin həcminə görə fərdi təkliflə müəyyən edilir. Sizə lazım olanı seçin, qısa müddətdə təklif göndərək.":["Цена каждой услуги определяется индивидуальным предложением в зависимости от объёма работы. Выберите нужное — мы быстро пришлём предложение.","The price of each service is set as an individual offer based on the scope of work. Pick what you need and we'll send an offer shortly."],
 "Təklif alın":["Получить предложение","Request an offer"]
 };
 const PL={
@@ -715,6 +734,37 @@ en:{hi:'Hello, NetBalans!',n:'Full name',p:'Phone',e:'Email',t:'Business type',m
 const META={az:'NetBalans: fərdi sahibkarlar və MMC-lər üçün onlayn mühasibat uçotu, vergi bəyannamələri, əməkhaqqı və maliyyə hesabatları. Bakı.',
 ru:'NetBalans: онлайн бухгалтерский учёт, налоговые декларации, зарплата и финансовая отчётность для ИП и ООО. Баку.',
 en:'NetBalans: online bookkeeping, tax returns, payroll and financial statements for sole proprietors and LLCs. Baku.'};
+const CAT={
+az:[['Fərdi sahibkarlar üçün aylıq mühasibat','FS paketləri','Sadələşdirilmiş vergi (işçili və işçisiz), gəlir vergisi və ƏDV ödəyicisi olan sahibkarlar üçün aylıq uçot, bəyannamələr və əməkhaqqı.'],
+['MMC-lər üçün aylıq mühasibat','MMC paketləri','Sadələşdirilmiş, mənfəət vergisi və ƏDV ödəyicisi olan MMC-lər üçün tam uçot, bəyannamələr, əməkhaqqı və illik maliyyə hesabatı.'],
+['VÖEN alınması','Fərdi sahibkar qeydiyyatı','Fərdi sahibkar kimi VÖEN alınması onlayn həyata keçirilir, ofisə gəlməyə ehtiyac yoxdur.'],
+['MMC-nin dövlət qeydiyyatı','Şirkət qeydiyyatı','Dövlət qeydiyyatı üzrə bütün sənədləşmə onlayn; qeydiyyatdan sonra uçotun qurulması.'],
+['Uçotun bərpası','Keçmiş dövrlər','Aparılmamış və ya səhv aparılmış uçotun qaydaya salınması, sonra aylıq xidmətə keçid.'],
+['Bəyannamənin hazırlanması','Birdəfəlik xidmət','Sadələşdirilmiş, ƏDV, gəlir, mənfəət və vahid bəyannamənin hazırlanması və elektron təqdimi.'],
+['İllik maliyyə hesabatı','MMC və sahibkarlar','İllik maliyyə hesabatlarının hazırlanması və təqdim olunması.'],
+['Fiziki şəxslər üçün gəlir bəyannaməsi','İllik bəyannamə','Fiziki şəxslər üçün illik gəlir bəyannaməsi; sənədləri onlayn göndərməyiniz kifayətdir.'],
+['Fərdi məsləhət','Vergi və mühasibat','Vergi rejimi, bəyannamələr, uçot və sahibkarlıq fəaliyyəti üzrə konkret suallara peşəkar cavab.'],
+['Vergi yoxlamasında dəstək','Peşəkar müşayiət','Vergi yoxlamaları və vergi orqanının sorğuları zamanı sənədlərin hazırlanması və dəstək.']],
+ru:[['Ежемесячная бухгалтерия для ИП','Пакеты для ИП','Ежемесячный учёт, декларации и зарплата для ИП на упрощённом налоге (с сотрудниками и без), подоходном налоге и плательщиков НДС.'],
+['Ежемесячная бухгалтерия для ООО','Пакеты для ООО','Полный учёт, декларации, зарплата и годовая финансовая отчётность для ООО на упрощённом налоге, налоге на прибыль и плательщиков НДС.'],
+['Получение ИНН (VÖEN)','Регистрация ИП','Получение ИНН для индивидуального предпринимателя онлайн — приходить в офис не нужно.'],
+['Государственная регистрация ООО','Регистрация компании','Все документы по госрегистрации онлайн; после регистрации — постановка учёта.'],
+['Восстановление учёта','Прошлые периоды','Приводим в порядок учёт, который не вёлся или вёлся с ошибками, затем переходим на ежемесячное обслуживание.'],
+['Подготовка декларации','Разовая услуга','Подготовка и электронная подача деклараций: упрощённый налог, НДС, подоходный, налог на прибыль, единая декларация.'],
+['Годовая финансовая отчётность','ООО и ИП','Подготовка и подача годовой финансовой отчётности.'],
+['Декларация о доходах физлица','Годовая декларация','Годовая декларация о доходах для физических лиц; достаточно отправить документы онлайн.'],
+['Индивидуальная консультация','Налоги и бухгалтерия','Профессиональные ответы на конкретные вопросы о налоговом режиме, декларациях, учёте и предпринимательстве.'],
+['Поддержка при налоговой проверке','Профессиональное сопровождение','Подготовка документов и поддержка при налоговых проверках и запросах налогового органа.']],
+en:[['Monthly accounting for sole proprietors','Sole proprietor packages','Monthly bookkeeping, tax returns and payroll for proprietors on simplified tax (with or without staff), income tax and VAT.'],
+['Monthly accounting for LLCs','LLC packages','Full bookkeeping, tax returns, payroll and annual financial statements for LLCs on simplified tax, profit tax and VAT.'],
+['Obtaining a tax ID (VÖEN)','Sole proprietor registration','Get a tax ID as a sole proprietor fully online, no office visit needed.'],
+['LLC state registration','Company registration','All state registration paperwork online, followed by accounting setup.'],
+['Accounting recovery','Past periods','We fix books that were never kept or kept incorrectly, then move you to monthly service.'],
+['Tax return preparation','One-off service','Preparation and e-filing of simplified, VAT, income, profit tax and unified returns.'],
+['Annual financial statements','LLCs and proprietors','Preparation and filing of annual financial statements.'],
+['Income tax return for individuals','Annual return','Annual income tax return for individuals; just send your documents online.'],
+['Individual consultation','Tax and accounting','Professional answers to specific questions on tax regimes, returns, bookkeeping and running a business.'],
+['Tax audit support','Professional support','Document preparation and support during tax audits and tax authority requests.']]};
 let LANG='az';
 const LI=()=>LANG==='ru'?0:LANG==='en'?1:-1;
 const tr=k=>{const i=LI();return i<0||!T[k]?k:T[k][i]};
@@ -722,6 +772,7 @@ function draw(){
  for(const k of Object.keys(P)){const g=P[k],el=document.getElementById('plans-'+k);const c=LANG==='az'?g.c:PL[LANG][k];
   el.innerHTML=c.map(x=>`<div class="plan"><h3>${x[0]}</h3><div class="sm">${x[1]}</div><ul>${x[2].map(t=>`<li>${t}</li>`).join('')}</ul><a class="btn dark" href="#elaqe">${tr('Təklif alın')}</a></div>`).join('');
   el.style.gridTemplateColumns=innerWidth>1000?'repeat(4,1fr)':innerWidth>640?'1fr 1fr':'1fr';}
+ const ce=document.getElementById('cat');if(ce)ce.innerHTML=CAT[LANG].map((x,i)=>`<div class="citem"><span class="cn">${String(i+1).padStart(2,'0')}</span><div><h3>${x[0]}</h3><div class="cs">${x[1]}</div><p>${x[2]}</p><a href="#elaqe">${tr('Təklif alın')}</a></div></div>`).join('');
 }
 draw();addEventListener('resize',draw);
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
@@ -742,7 +793,7 @@ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.
 /* dil */
 const ORIG=new Map(),T0=document.title,MD=document.querySelector('meta[name=description]');
 function setLang(l){if(!['az','ru','en'].includes(l))l='az';LANG=l;const i=LI();
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.plans,#lang,[data-tk]')?2:1});
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.plans,#cat,#lang,[data-tk]')?2:1});
  const ns=[];while(w.nextNode())ns.push(w.currentNode);
  for(const n of ns){let o=ORIG.get(n);if(o===undefined){o=n.nodeValue;ORIG.set(n,o)}const k=o.trim();if(!k)continue;n.nodeValue=(i<0||!T[k])?o:o.replace(k,T[k][i]);}
  document.querySelectorAll('[placeholder]').forEach(e=>{if(e.dataset.ph===undefined)e.dataset.ph=e.placeholder;const t=T[e.dataset.ph];e.placeholder=(i<0||!t)?e.dataset.ph:t[i]});
